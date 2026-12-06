@@ -1,9 +1,9 @@
 # SUBIT-ADASTRA
 
-**Conceptual and Research Specification v0.4**  
+**Conceptual and Research Specification v0.5**  
 **Motto:** *Per cellular ad astra* — Через клітину до зірок.  
 **Status:** Foundational / exploratory specification  
-**Version:** 0.4  
+**Version:** 0.5  
 **Language:** Ukrainian; project terminology remains in English.
 
 ---
@@ -656,3 +656,14 @@ TETRAKSIS виконує чотири канонічні функції:
 Онтологічний каркас не замінює емпіричну перевірку. Структурна відповідність між рівнями не доводить однаковості причинних механізмів. Будь-яке перенесення понять має містити контекст, правило відображення, походження, динаміку, збережені й втрачені властивості та межі застосування.
 
 **DO NOT COLLAPSE — CONTEXTUALIZE.**
+
+## 8. Канонічна ASCII-схема TETRAKSIS × AD ASTRA (v0.5)
+
+Онтологічні вузли TETRAKSIS показано разом із відповідними рівнями дослідницької архітектури AD ASTRA та принципами організації:
+
+- **MONAD ↔ MICRO ↔ UNITY**
+- **DYAD ↔ MESO ↔ DISTINCTION**
+- **TRIAD ↔ MACRO ↔ COMMUTATION**
+- **TETRAD ↔ META ↔ INTEGRATION**
+
+Повна схема з ASCII-проєкцією та методологічними застереженнями: **[TETRAKSIS Integrated Schema v0.5](spec/subit-adastra-tetraksis-schema-v0.5.md)**.
