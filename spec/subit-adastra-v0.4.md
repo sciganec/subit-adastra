@@ -1,4 +1,4 @@
-# SUBIT-ADASTRA — Integrated Ontology and Fourfold Architecture v0.4
+# SUBIT-ADASTRA — Integrated Ontology and Fourfold Architecture v0.5
 
 **Status:** Canonical project specification / conceptual research framework  
 **Date:** 2026-12-06  
@@ -105,6 +105,20 @@ TETRAKSIS функціонує як:
 - канонічна маска для інтерпретації та моделювання SUBIT.
 
 У канонічному формулюванні TETRAKSIS є мінімальною структурою, здатною породити повну онтологію SUBIT.
+
+### 2.8. Інтегрована ASCII-схема TETRAKSIS ↔ AD ASTRA
+
+Канонічна ASCII-схема, що поєднує вузли TETRAKSIS, предметні перспективи AD ASTRA та принципи організації, винесена в окремий документ:
+
+**[SUBIT-ADASTRA — TETRAKSIS Integrated Schema v0.5](subit-adastra-tetraksis-schema-v0.5.md)**
+
+Схема відображає чотири рівневі відповідності:
+- MONAD ↔ MICRO ↔ UNITY;
+- DYAD ↔ MESO ↔ DISTINCTION;
+- TRIAD ↔ MACRO ↔ COMMUTATION;
+- TETRAD ↔ META ↔ INTEGRATION.
+
+Повна ASCII-проєкція є концептуальною картою розгортання, а не графом, що задає точну суміжність або одноосібне породження вузлів між рівнями. TRIAD задає координати WHO/WHERE/WHEN для опису подій і комутацій; TETRAD задає чотири канонічні біграми SUBIT.
 
 ## 3. AD ASTRA: чотири рівні та принципи організації
 
