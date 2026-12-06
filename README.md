@@ -667,3 +667,10 @@ TETRAKSIS виконує чотири канонічні функції:
 - **TETRAD ↔ META ↔ INTEGRATION**
 
 Повна схема з ASCII-проєкцією та методологічними застереженнями: **[TETRAKSIS Integrated Schema v0.5](spec/subit-adastra-tetraksis-schema-v0.5.md)**.
+
+
+## 9. Доменні геноми
+
+### Human Evolution Genome v1.0
+
+Додано українську специфікацію **[Human Evolution Genome v1.0](genomes/human-evolution-genome-v1.0-uk.md)** — 64-становий атлас еволюції людства на координатній основі SUBIT-64. Документ розмежовує координатний простір, доменну інтерпретацію та модель переходів; остання залишається окремим напрямом подальшої формалізації.
