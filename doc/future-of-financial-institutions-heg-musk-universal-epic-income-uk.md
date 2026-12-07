@@ -454,9 +454,7 @@ HEG не дає підстав стверджувати, що конкретни
 1. **Elon Musk — розмова з Tim Pool, 2026.** Першоджерело висловлювання про Universal Epic Income, горизонт п'яти-десяти років і вимірювання економіки енергією та масою:  
    https://ceointerviews.ai/interview/3512343/
 
-2. **Sam Altman — інтерв'ю з Lex Fridman, 2023.** Обговорення Universal Basic Income, ролі праці та суспільного розподілу вигод від ШІ:  
-   https://www.youtube.com/watch?v=0l4X4m2x4aE  
-   Транскрипт, використаний як допоміжний текстовий орієнтир:  
+2. **Sam Altman — інтерв'ю з Lex Fridman, 2023.** Обговорення Universal Basic Income, ролі праці та суспільного розподілу вигод від ШІ. Транскрипт, використаний як допоміжний текстовий орієнтир:  
    https://lawwu.github.io/transcripts/L_Guz73e6fw.html
 
 3. **Sam Altman — Universal Basic Compute.** Розвиток ідеї розподілу не лише грошей, а й доступу до обчислювальної продуктивності:  
