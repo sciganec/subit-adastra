@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Human Evolution Genome — інтерактивний атлас 64 станів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;800&family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0ea;
+  --bg-2:#e6e9e0;
+  --surface:#fbfbf8;
+  --surface-2:#f2f3ec;
+  --ink:#171a16;
+  --ink-2:#3d443c;
+  --muted:#68705f;
+  --line:#cfd4c4;
+  --line-strong:#a9b198;
+  --accent:#1d4d3b;
+  --accent-ink:#ffffff;
+  --me:#b4501d;
+  --me-soft:#f6e3d7;
+  --we:#1e6b4a;
+  --we-soft:#dcefe2;
+  --you:#2456a6;
+  --you-soft:#dde7f7;
+  --they:#5a4396;
+  --they-soft:#e7e0f5;
+  --spring:#5c8a1e;
+  --summer:#c07d10;
+  --autumn:#b4501d;
+  --winter:#5b7186;
+  --danger:#a33327;
+  --shadow:0 18px 44px rgba(23,26,22,.16);
+  --radius:14px;
+  --radius-s:9px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12140f;
+    --bg-2:#171a14;
+    --surface:#1d201a;
+    --surface-2:#242820;
+    --ink:#eef0e6;
+    --ink-2:#c6cbbd;
+    --muted:#9aa48f;
+    --line:#39402f;
+    --line-strong:#57624a;
+    --accent:#7fc7a5;
+    --accent-ink:#0f1a13;
+    --me:#e08a52;
+    --me-soft:#3a2618;
+    --we:#5cb98c;
+    --we-soft:#1d3327;
+    --you:#7ea6e8;
+    --you-soft:#1e2c47;
+    --they:#b39de8;
+    --they-soft:#2e2547;
+    --spring:#9cc95e;
+    --summer:#e0aa4e;
+    --autumn:#e08a52;
+    --winter:#9db4c6;
+    --shadow:0 18px 44px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Onest",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--accent);text-underline-offset:3px}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Unbounded",sans-serif;line-height:1.18;margin:0}
+h2{font-size:clamp(22px,3.4vw,34px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+.section{padding:56px 0 8px}
+.section-head{max-width:760px;margin-bottom:26px}
+.section-head p{color:var(--ink-2);margin-top:10px;font-size:16.5px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+
+/* ---------- HERO ---------- */
+.hero{padding:44px 0 30px;border-bottom:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(30px,5.2vw,54px);font-weight:800;letter-spacing:-.015em}
+.hero h1 .thin{display:block;font-weight:500;font-size:.42em;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-family:"JetBrains Mono",monospace}
+.hero-sub{margin-top:18px;font-size:17.5px;color:var(--ink-2);max-width:56ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta-chip{border:1.5px solid var(--line-strong);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;background:var(--surface);display:inline-flex;gap:7px;align-items:center;min-height:36px}
+.meta-chip b{font-family:"JetBrains Mono",monospace}
+.formula{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:26px}
+.formula .f-part{border:2px solid var(--ink);border-radius:var(--radius-s);padding:10px 14px;background:var(--surface);text-align:center;min-width:86px}
+.formula .f-part .f-name{font-family:"Unbounded",sans-serif;font-weight:800;font-size:19px}
+.formula .f-part .f-sub{font-size:12px;color:var(--muted);font-weight:600}
+.formula .f-op{align-self:center;font-family:"Unbounded",sans-serif;font-size:20px;font-weight:800;padding:0 2px}
+.formula .f-part.who{border-color:var(--me)} .formula .f-part.where{border-color:var(--we)} .formula .f-part.when{border-color:var(--you)}
+.formula .f-total{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:var(--radius-s);padding:10px 16px;text-align:center}
+.formula .f-total .f-name{font-family:"Unbounded",sans-serif;font-weight:800;font-size:19px}
+.formula .f-total .f-sub{font-size:12px;opacity:.75;font-weight:600}
+.hero-note{margin-top:20px;border-left:4px solid var(--accent);padding:4px 0 4px 14px;color:var(--ink-2);font-size:15px;max-width:60ch}
+.cube-box{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:18px;box-shadow:8px 8px 0 var(--line)}
+.cube-box svg{width:100%;height:auto;display:block}
+.cube-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted);font-weight:600}
+.cube-cap span b{color:var(--ink)}
+
+/* ---------- CONSTRUCTOR ---------- */
+.tool{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:24px;box-shadow:8px 8px 0 var(--line)}
+.axis-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.axis-group h4{margin:0 0 4px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.axis-group .axis-desc{font-size:13px;color:var(--muted);margin-bottom:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1.5px solid var(--line-strong);background:var(--surface-2);border-radius:var(--radius-s);padding:9px 8px;font-weight:700;font-size:14.5px;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;transition:border-color .15s,background .15s}
+.seg button small{font-weight:500;font-size:11.5px;color:var(--muted)}
+.seg button .bcode{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed="true"] small,.seg button[aria-pressed="true"] .bcode{color:inherit;opacity:.75}
+.seg.who button[aria-pressed="true"]{background:var(--me);border-color:var(--me);color:#fff}
+.seg.where button[aria-pressed="true"]{background:var(--we);border-color:var(--we);color:#fff}
+.seg.when button[aria-pressed="true"]{background:var(--you);border-color:var(--you);color:#fff}
+.code-display{margin-top:24px;border-top:2px dashed var(--line);padding-top:22px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.bits{display:flex;gap:14px;align-items:flex-start}
+.bit-group{text-align:center}
+.bit-group .bits-row{display:flex;gap:5px}
+.bit{width:46px;height:56px;border:2px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:700;background:var(--surface-2)}
+.bit-group.who .bit{border-color:var(--me)} .bit-group.where .bit{border-color:var(--we)} .bit-group.when .bit{border-color:var(--you)}
+.bit-group .bg-label{margin-top:7px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em}
+.bit-group .bg-val{font-size:12px;color:var(--muted);font-weight:600}
+.code-result h3{font-size:19px;margin-bottom:6px}
+.code-result .coords{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;letter-spacing:.04em}
+.code-result p{color:var(--ink-2);margin-top:8px}
+.code-result .dec{color:var(--muted);font-size:13.5px;margin-top:6px}
+.code-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:var(--radius-s);padding:9px 18px;font-weight:700;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.decoder{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.decoder label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.decoder input{font-family:"JetBrains Mono",monospace;font-size:18px;letter-spacing:.35em;width:210px;padding:10px 12px;border:2px solid var(--line-strong);border-radius:var(--radius-s);background:var(--surface-2);color:var(--ink);min-height:48px}
+.decoder .err{color:var(--danger);font-size:13.5px;font-weight:600;align-self:center}
+
+/* ---------- MINIMAP ---------- */
+.minimap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mm-group{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px}
+.mm-group h4{margin:0 0 3px;font-family:"Unbounded",sans-serif;font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+.mm-group h4 .mono{font-size:12px;color:var(--muted)}
+.mm-group .mm-sub{font-size:12px;color:var(--muted);margin-bottom:11px}
+.mm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mm-cell{aspect-ratio:1;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface-2);font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:0;min-height:0;position:relative;transition:transform .12s,border-color .12s}
+.mm-cell:hover{transform:scale(1.12);z-index:2;border-color:var(--ink);color:var(--ink)}
+.mm-cell.sel{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.mm-cell.dim{opacity:.28}
+.mm-cell::after{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--sc,#999)}
+.mm-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--ink-2);font-weight:600}
+.mm-legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* ---------- ATLAS ---------- */
+.filters{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:18px 20px;margin-bottom:22px}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.filter-row:last-child{margin-bottom:0}
+.filter-label{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:64px;flex:none}
+.chip{border:1.5px solid var(--line-strong);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[data-who="ME"][aria-pressed="true"]{background:var(--me);border-color:var(--me);color:#fff}
+.chip[data-who="WE"][aria-pressed="true"]{background:var(--we);border-color:var(--we);color:#fff}
+.chip[data-who="YOU"][aria-pressed="true"]{background:var(--you);border-color:var(--you);color:#fff}
+.chip[data-who="THEY"][aria-pressed="true"]{background:var(--they);border-color:var(--they);color:#fff}
+.search-box{flex:1;min-width:200px;display:flex}
+.search-box input{flex:1;border:2px solid var(--line-strong);border-radius:var(--radius-s);padding:10px 14px;font-size:15px;background:var(--surface-2);color:var(--ink);font-family:inherit;min-height:44px}
+.view-toggle{display:flex;gap:6px}
+.view-toggle button{border:1.5px solid var(--line-strong);background:var(--surface-2);color:var(--ink);border-radius:var(--radius-s);padding:8px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+.view-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count-line{font-size:14px;color:var(--muted);font-weight:600;margin:4px 0 18px}
+.count-line b{color:var(--ink)}
+
+.who-block{margin-bottom:34px}
+.who-head{display:flex;gap:16px;align-items:flex-start;border-bottom:3px solid var(--wc,var(--ink));padding-bottom:12px;margin-bottom:16px}
+.who-badge{flex:none;width:58px;height:58px;border-radius:12px;background:var(--wc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Unbounded",sans-serif;font-weight:800;font-size:15px;line-height:1.1}
+.who-badge small{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;opacity:.85}
+.who-head h3{font-size:19px}
+.who-head p{color:var(--ink-2);font-size:14.5px;margin-top:4px;max-width:78ch}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.where-col h5{margin:0 0 9px;font-size:13px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:baseline}
+.where-col h5 .wc-sub{display:block;font-family:"Onest",sans-serif;letter-spacing:0;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.state-card{width:100%;text-align:left;border:1.5px solid var(--line);border-top:4px solid var(--sc,#999);background:var(--surface);border-radius:var(--radius-s);padding:11px 12px;margin-bottom:8px;display:block;transition:border-color .15s,box-shadow .15s;color:var(--ink)}
+.state-card:hover{border-color:var(--ink);box-shadow:4px 4px 0 var(--line)}
+.state-card .sc-code{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+.state-card .sc-code .season{color:var(--sc);text-transform:uppercase;letter-spacing:.05em}
+.state-card .sc-title{display:block;font-weight:700;font-size:14.5px;line-height:1.3;margin-top:5px}
+.state-card .sc-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.flat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.flat-grid .state-card{margin-bottom:0}
+.empty-note{border:2px dashed var(--line-strong);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);font-weight:600}
+
+/* ---------- AXES / TABLES ---------- */
+.axes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.axis-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.axis-card h3{margin-bottom:4px}
+.axis-card .axis-tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.axis-card ul{list-style:none;margin:14px 0 0;padding:0}
+.axis-card li{padding:10px 0;border-top:1px solid var(--line)}
+.axis-card li:first-child{border-top:none;padding-top:2px}
+.axis-card li b{font-family:"Unbounded",sans-serif;font-size:14px}
+.axis-card li .mono{font-size:12px;color:var(--muted);margin-left:6px}
+.axis-card li p{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.tetra{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius);padding:22px;margin-top:14px;overflow-x:auto}
+.tetra table{border-collapse:collapse;width:100%;min-width:520px}
+.tetra th,.tetra td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px}
+.tetra th{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tetra td.code{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px}
+.tetra tr:last-child td{border-bottom:none}
+
+/* ---------- CONCEPTS ---------- */
+.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.concept{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.concept .c-num{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px;color:var(--accent);letter-spacing:.1em}
+.concept h3{margin:6px 0 8px}
+.concept p{font-size:14.5px;color:var(--ink-2)}
+.warn-band{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+.warn-band svg{flex:none;margin-top:2px}
+.warn-band p{font-size:15px}
+.warn-band b{font-family:"Unbounded",sans-serif;font-size:14px;display:block;margin-bottom:4px}
+
+/* ---------- PRINCIPLES ---------- */
+details.acc{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-s);margin-bottom:9px}
+details.acc summary{padding:15px 18px;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .plus{font-family:"JetBrains Mono",monospace;font-size:20px;color:var(--muted);flex:none}
+details.acc[open ] summary .plus{transform:rotate(45deg)}
+details.acc .acc-body{padding:0 18px 17px;color:var(--ink-2);font-size:14.5px}
+details.acc .acc-body ul{margin:8px 0 0;padding-left:20px}
+details.acc .acc-body li{margin-bottom:5px}
+.epi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.epi{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:17px}
+.epi h4{margin:0 0 6px;font-size:15px;font-family:"Unbounded",sans-serif;font-weight:600}
+.epi p{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- SUMMARY / FOOTER ---------- */
+.summary-band{margin-top:56px;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:34px 30px}
+.summary-band .kicker{color:var(--accent)}
+@media (prefers-color-scheme: dark){ .summary-band .kicker{color:var(--accent)} }
+.summary-band h2{color:var(--bg)}
+.cycle-flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0;font-family:"Unbounded",sans-serif;font-weight:800;font-size:clamp(18px,3vw,26px)}
+.cycle-flow .arr{opacity:.5;font-weight:500}
+.cycle-flow .cf{padding:8px 16px;border-radius:10px;color:#fff}
+.cf.me{background:var(--me)} .cf.we{background:var(--we)} .cf.you{background:var(--you)} .cf.they{background:var(--they)}
+.summary-band p{opacity:.88;max-width:74ch;font-size:15.5px}
+.motto{margin-top:20px;font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.08em;font-size:14px;border-top:1px solid rgba(128,128,128,.4);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ---------- DETAIL PANEL ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(10,12,10,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.backdrop.open{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100dvh;width:min(480px,100vw);background:var(--surface);z-index:50;transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;box-shadow:var(--shadow);border-left:2px solid var(--ink)}
+.panel.open{transform:translateX(0)}
+.panel-inner{padding:24px 24px 40px}
+.panel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.panel .p-code{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;letter-spacing:.06em}
+.panel .p-coords{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13.5px;color:var(--muted);letter-spacing:.05em;margin-top:2px}
+.close-btn{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:19px;line-height:1}
+.panel h3{font-size:23px;margin:16px 0 4px}
+.panel .p-group{color:var(--muted);font-size:14px;font-weight:600}
+.p-bits{display:flex;gap:10px;margin:20px 0}
+.p-bit-group{flex:1;border:1.5px solid var(--line);border-radius:var(--radius-s);padding:10px;text-align:center}
+.p-bit-group .pb-code{font-family:"JetBrains Mono",monospace;font-size:21px;font-weight:700}
+.p-bit-group .pb-name{font-weight:800;font-size:13.5px;margin-top:2px}
+.p-bit-group .pb-axis{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.p-desc{font-size:16px;color:var(--ink-2)}
+.p-points{list-style:none;margin:16px 0 0;padding:0}
+.p-points li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.p-points li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--sc,#999);margin-top:8px}
+.p-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.p-meta .pm{border:1.5px solid var(--line);border-radius:var(--radius-s);padding:11px 13px}
+.p-meta .pm .pm-l{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.p-meta .pm .pm-v{font-weight:800;font-size:16px;margin-top:2px}
+.p-nav{display:flex;gap:8px;margin-top:22px}
+.p-nav button{flex:1}
+.neighbors{margin-top:22px}
+.neighbors h4{margin:0 0 9px;font-size:13px;font-family:"JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nb-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.nb-btn{border:1.5px solid var(--line-strong);background:var(--surface-2);color:var(--ink);border-radius:var(--radius-s);padding:9px 11px;text-align:left;font-size:13px;font-weight:600;min-height:48px}
+.nb-btn .mono{font-size:11px;color:var(--muted);display:block}
+.nb-btn:hover{border-color:var(--ink)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .axis-groups{grid-template-columns:1fr}
+  .code-display{grid-template-columns:1fr}
+  .minimap{grid-template-columns:1fr 1fr}
+  .matrix{grid-template-columns:1fr 1fr}
+  .axes-grid,.concepts{grid-template-columns:1fr}
+  .epi-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .section{padding:42px 0 4px}
+  .matrix{grid-template-columns:1fr}
+  .minimap{grid-template-columns:1fr}
+  .epi-grid{grid-template-columns:1fr}
+  .bit{width:38px;height:48px;font-size:21px}
+  .bits{gap:8px}
+  .tool{padding:17px}
+  .who-head{flex-direction:column;gap:10px}
+  .filter-label{width:100%}
+  .summary-band{padding:26px 20px}
+  .tetra{padding:16px 12px}
+  .tetra table{min-width:0}
+  .tetra th,.tetra td{padding:8px 7px;font-size:12.5px}
+  .tetra td.code{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="thin">SUBIT-64 · доменна специфікація v1.0</span>Human Evolution Genome</h1>
+      <p class="hero-sub">Концептуальна карта еволюції людства у 64 координатних станах: від становлення індивідуальної свідомості — до колективних, мережевих і потенційно планетарних форм інтелекту. Це координатний простір можливих режимів, а не лінійний маршрут історії.</p>
+      <div class="formula" aria-label="Формула простору станів">
+        <div class="f-part who"><div class="f-name">WHO</div><div class="f-sub">хто · суб'єктність</div></div>
+        <div class="f-op">×</div>
+        <div class="f-part where"><div class="f-name">WHERE</div><div class="f-sub">де · напрям руху</div></div>
+        <div class="f-op">×</div>
+        <div class="f-part when"><div class="f-name">WHEN</div><div class="f-sub">коли · фаза процесу</div></div>
+        <div class="f-op">=</div>
+        <div class="f-total"><div class="f-name">4×4×4 = 64</div><div class="f-sub">координатні стани</div></div>
+      </div>
+      <div class="hero-meta">
+        <span class="meta-chip">Статус: <b>концептуальна специфікація</b></span>
+        <span class="meta-chip">Основа: <b>SUBIT-TETRAKSIS / SUBIT-64</b></span>
+        <span class="meta-chip">Код стану: <b>6 біт</b></span>
+      </div>
+      <p class="hero-note">Код є <b>адресою</b> стану в просторі координат — не оцінкою прогресу, цінності чи складності. THEY не означає «краще» за ME: кожен режим несе і нові можливості, і нові форми крихкості.</p>
+    </div>
+    <div class="cube-box">
+      <svg id="cubeSvg" viewBox="0 0 340 330" role="img" aria-label="Схема куба SUBIT-64: три осі по чотири значення утворюють 64 комірки"></svg>
+      <div class="cube-cap">
+        <span><b>WHO</b> — глибина куба</span>
+        <span><b>WHERE</b> — горизонталь</span>
+        <span><b>WHEN</b> — вертикаль</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- CONSTRUCTOR -->
+  <section class="section" id="constructor">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Інструмент 01 · Конструктор і декодер коду</div>
+        <h2>Зберіть координату стану</h2>
+        <p>Кожен стан кодується трьома біграмами: WHO + WHERE + WHEN. Оберіть по одному значенню на кожній осі — шестибітний код, його десяткове значення та опис стану з атласу оновляться миттєво. Або введіть готовий код вручну.</p>
+      </div>
+      <div class="tool">
+        <div class="axis-groups">
+          <div class="axis-group">
+            <h4 style="color:var(--me)">WHO — суб'єктність</h4>
+            <div class="axis-desc">Режим колективної організації</div>
+            <div class="seg who" id="segWho" role="group" aria-label="Вибір WHO"></div>
+          </div>
+          <div class="axis-group">
+            <h4 style="color:var(--we)">WHERE — напрям</h4>
+            <div class="axis-desc">Тип структурного розгортання</div>
+            <div class="seg where" id="segWhere" role="group" aria-label="Вибір WHERE"></div>
+          </div>
+          <div class="axis-group">
+            <h4 style="color:var(--you)">WHEN — сезон</h4>
+            <div class="axis-desc">Фаза процесу всередині напрямку</div>
+            <div class="seg when" id="segWhen" role="group" aria-label="Вибір WHEN"></div>
+          </div>
+        </div>
+        <div class="code-display">
+          <div class="bits" id="bitsDisplay" aria-label="Біти коду"></div>
+          <div class="code-result">
+            <div class="coords" id="resCoords">—</div>
+            <h3 id="resTitle">—</h3>
+            <p id="resDesc">—</p>
+            <div class="dec" id="resDec">—</div>
+            <div class="code-actions">
+              <button class="btn" id="openFromConstructor" type="button">Відкрити повну картку стану</button>
+              <button class="btn ghost" id="copyCode" type="button">Скопіювати код</button>
+            </div>
+          </div>
+        </div>
+        <div class="decoder">
+          <div>
+            <label for="codeInput">Декодер: введіть 6-бітний код</label>
+            <input id="codeInput" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="101010" maxlength="6" />
+          </div>
+          <button class="btn" id="decodeBtn" type="button">Знайти стан</button>
+          <span class="err" id="decodeErr" role="alert"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINIMAP -->
+  <section class="section" id="minimap">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Навігація · Міні-карта простору</div>
+        <h2>Усі 64 стани одним поглядом</h2>
+        <p>Чотири блоки — цикли WHO по 16 станів. Усередині блоку стани йдуть у порядку читання атласу: EAST → SOUTH → WEST → NORTH, а в кожному напрямку — SPRING → SUMMER → AUTUMN → WINTER. Крапка під кодом позначає сезон. Натисніть комірку, щоб відкрити стан.</p>
+      </div>
+      <div class="minimap" id="minimapGrid"></div>
+      <div class="mm-legend">
+        <span><i class="dot" style="background:var(--spring)"></i>SPRING — зародження</span>
+        <span><i class="dot" style="background:var(--summer)"></i>SUMMER — розквіт</span>
+        <span><i class="dot" style="background:var(--autumn)"></i>AUTUMN — зрілість і відбір</span>
+        <span><i class="dot" style="background:var(--winter)"></i>WINTER — латентність</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATLAS -->
+  <section class="section" id="atlas">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Канонічний атлас · Розділ 5 специфікації</div>
+        <h2>Атлас 64 станів</h2>
+        <p>Фільтруйте за осями або шукайте за кодом і ключовими словами. Опис кожного стану — інтерпретація координати, а не твердження про єдину подію чи універсальну хронологію.</p>
+      </div>
+      <div class="filters">
+        <div class="filter-row"><span class="filter-label">WHO</span><span id="fWho"></span></div>
+        <div class="filter-row"><span class="filter-label">WHERE</span><span id="fWhere"></span></div>
+        <div class="filter-row"><span class="filter-label">WHEN</span><span id="fWhen"></span></div>
+        <div class="filter-row">
+          <span class="filter-label">Пошук</span>
+          <div class="search-box"><input id="searchInput" type="search" placeholder="Напр.: імперії, інтернет, 010011, ШІ…" aria-label="Пошук за станами" /></div>
+          <div class="view-toggle" role="group" aria-label="Вигляд атласу">
+            <button type="button" id="viewMatrix" aria-pressed="true">Матриці 4×4</button>
+            <button type="button" id="viewFlat" aria-pressed="false">Сітка карток</button>
+          </div>
+        </div>
+      </div>
+      <div class="count-line" id="countLine"></div>
+      <div id="atlasRoot"></div>
+    </div>
+  </section>
+
+  <!-- AXES -->
+  <section class="section" id="axes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Архітектура · Розділи 2–4 специфікації</div>
+        <h2>Три осі моделі</h2>
+        <p>Кожна вісь зберігає власний зміст: відповідність біграм між осями — це кодування, а не підстава зливати семантику WHO, WHERE і WHEN в одну категорію.</p>
+      </div>
+      <div class="axes-grid" id="axesGrid"></div>
+      <div class="tetra">
+        <h3 style="margin-bottom:6px">Канонічні біграми TETRAKSIS</h3>
+        <p style="color:var(--ink-2);font-size:14.5px;margin-bottom:8px">Одна й та сама біграма кодує різні значення на різних осях. Шестибітний код стану — конкатенація WHO + WHERE + WHEN; десяткове значення: <span class="mono">code6 = 32b₁ + 16b₂ + 8b₃ + 4b₄ + 2b₅ + b₆</span>.</p>
+        <table>
+          <thead><tr><th>Біграма</th><th>WHO</th><th>WHERE</th><th>WHEN</th></tr></thead>
+          <tbody>
+            <tr><td class="code">10</td><td><b>ME</b></td><td><b>EAST</b> · Схід</td><td><b>SPRING</b> · Весна</td></tr>
+            <tr><td class="code">11</td><td><b>WE</b></td><td><b>SOUTH</b> · Південь</td><td><b>SUMMER</b> · Літо</td></tr>
+            <tr><td class="code">01</td><td><b>YOU</b></td><td><b>WEST</b> · Захід</td><td><b>AUTUMN</b> · Осінь</td></tr>
+            <tr><td class="code">00</td><td><b>THEY</b></td><td><b>NORTH</b> · Північ</td><td><b>WINTER</b> · Зима</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTS -->
+  <section class="section" id="concepts">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Методологія · Розділ 6 специфікації</div>
+        <h2>Стан ≠ послідовність ≠ перехід</h2>
+        <p>Наявність 64 станів сама по собі не задає граф переходів між ними. HEG v1.0 не встановлює обов'язкової суміжності, єдиного маршруту, ймовірностей чи тривалості станів.</p>
+      </div>
+      <div class="concepts">
+        <div class="concept"><div class="c-num">01 · STATE</div><h3>Стан</h3><p>Одна з 64 координатних позицій, визначена трійкою WHO × WHERE × WHEN. Точка на карті режимів — з кодом-адресою та доменною інтерпретацією.</p></div>
+        <div class="concept"><div class="c-num">02 · SEQUENCE</div><h3>Послідовність</h3><p>Обраний спосіб упорядкування станів для опису конкретної історичної або гіпотетичної траєкторії. Порядок читання атласу — лише один із можливих способів.</p></div>
+        <div class="concept"><div class="c-num">03 · TRANSITION</div><h3>Перехід</h3><p>Обґрунтоване відношення між станами, яке має визначати окрема модель. Перехід може бути прямим, опосередкованим, циклічним, паралельним, зворотним або невизначеним.</p></div>
+      </div>
+      <div class="warn-band">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/></svg>
+        <p><b>Режими співіснують, а не замінюють один одного</b>ME не зникає з появою WE, а WE — з появою YOU. Індивідуальна агентність, колективні інституції, цифрові мережі й розподілені системи можуть діяти одночасно, взаємодіяти й повертатися в нових конфігураціях. Так само сезонна логіка не стверджує, що всі процеси проходять фази в одному порядку: реальні процеси можуть пропускати фази, повертатися й накладатися.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="section" id="principles">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Інтерпретація · Розділи 7–10 специфікації</div>
+        <h2>Принципи, епістеміка та межі</h2>
+        <p>HEG — концептуальна карта, яку слід зіставляти з історичними, археологічними, антропологічними, технологічними та екологічними даними. Вона не є загальноприйнятою періодизацією чи прогнозом неминучого майбутнього.</p>
+      </div>
+      <div class="epi-grid">
+        <div class="epi"><h4>Емпіричні</h4><p>Твердження, підтверджені історичними, археологічними, антропологічними, біологічними, технологічними або іншими джерелами.</p></div>
+        <div class="epi"><h4>Структурні</h4><p>Випливають із формального розміщення явища в координатному просторі SUBIT-64.</p></div>
+        <div class="epi"><h4>Інтерпретаційні</h4><p>Пропонують прочитання значення певного стану або групи станів.</p></div>
+        <div class="epi"><h4>Гіпотетичні</h4><p>Описують можливі майбутні режими або неперевірені переходи. Стани THEY належать саме сюди.</p></div>
+      </div>
+      <div id="accRoot"></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <div class="wrap">
+    <div class="summary-band">
+      <div class="kicker">Канонічне резюме · Розділ 12</div>
+      <h2>Від індивідуальної агентності — до розподіленої організації</h2>
+      <div class="cycle-flow">
+        <span class="cf me">ME</span><span class="arr">→</span>
+        <span class="cf we">WE</span><span class="arr">→</span>
+        <span class="cf you">YOU</span><span class="arr">→</span>
+        <span class="cf they">THEY</span>
+      </div>
+      <p>Стрілки показують розширення домінантних режимів суб'єктності, а не обов'язкову лінійну заміну форм людського існування. У екосистемі SUBIT: SUBIT-64 надає координати, Human Evolution Genome — доменну інтерпретацію, а SUBIT-ADASTRA — архітектуру для подальшого дослідження відношень між доменами (зокрема MICRO, MESO, MACRO і META — дослідницькими перспективами, які не слід ототожнювати з циклами WHO).</p>
+      <div class="motto"><span>DO NOT COLLAPSE — CONTEXTUALIZE</span><span>Per cellular ad astra.</span></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Human Evolution Genome · версія 1.0 · концептуальна доменна специфікація</span>
+    <span>Джерело: <a href="https://github.com/sciganec/subit-adastra/blob/main/genomes/human-evolution-genome-v1.0-uk.md" target="_blank" rel="noopener">github.com/sciganec/subit-adastra</a></span>
+  </div>
+</footer>
+
+<!-- DETAIL PANEL -->
+<div class="backdrop" id="backdrop"></div>
+<aside class="panel" id="panel" aria-hidden="true" aria-label="Картка стану">
+  <div class="panel-inner">
+    <div class="panel-top">
+      <div>
+        <div class="p-code mono" id="pCode">—</div>
+        <div class="p-coords" id="pCoords">—</div>
+      </div>
+      <button class="close-btn" id="closePanel" type="button" aria-label="Закрити картку">✕</button>
+    </div>
+    <h3 id="pTitle">—</h3>
+    <div class="p-group" id="pGroup">—</div>
+    <div class="p-bits" id="pBits"></div>
+    <p class="p-desc" id="pDesc"></p>
+    <ul class="p-points" id="pPoints"></ul>
+    <div class="p-meta">
+      <div class="pm"><div class="pm-l">Десяткове значення code6</div><div class="pm-v mono" id="pDec">—</div></div>
+      <div class="pm"><div class="pm-l">Позиція в порядку читання атласу</div><div class="pm-v" id="pPos">—</div></div>
+      <div class="pm"><div class="pm-l">Цикл WHO</div><div class="pm-v" id="pWho">—</div></div>
+      <div class="pm"><div class="pm-l">Група WHERE</div><div class="pm-v" id="pWhereGroup">—</div></div>
+    </div>
+    <div class="neighbors">
+      <h4>Сусідні координати — та сама група, інші сезони</h4>
+      <div class="nb-grid" id="pNeighbors"></div>
+    </div>
+    <div class="p-nav">
+      <button class="btn ghost" id="prevState" type="button">← Попередній в атласі</button>
+      <button class="btn" id="nextState" type="button">Наступний →</button>
+    </div>
+    <p style="margin-top:18px;font-size:13px;color:var(--muted)">Порядок «попередній / наступний» — це порядок читання атласу зі специфікації, а не історичний маршрут: HEG v1.0 не задає обов'язкових переходів між станами.</p>
+  </div>
+</aside>
+
+<script>
+/* ================= DATA (канонічний атлас, розд. 5 специфікації) ================= */
+var WHO_ORDER = ["ME","WE","YOU","THEY"];
+var WHERE_ORDER = ["EAST","SOUTH","WEST","NORTH"];
+var WHEN_ORDER = ["SPRING","SUMMER","AUTUMN","WINTER"];
+
+var WHO_META = {
+  ME:  {code:"10", color:"var(--me)",  uk:"Я · індивід", title:"Постання індивідуальної свідомості, інструментальної діяльності та ранньої цивілізації", desc:"Становлення індивідуальної свідомості, агентності, знарядь і ранніх цивілізацій."},
+  WE:  {code:"11", color:"var(--we)",  uk:"Ми · колектив", title:"Піднесення колективної ідентичності, науки, промисловості та глобальних систем", desc:"Формування колективної ідентичності, науки, індустріальних і глобальних систем."},
+  YOU: {code:"01", color:"var(--you)", uk:"Ти · мережевий індивід", title:"Піднесення мережевого індивіда, цифрової ідентичності та розподіленої агентності", desc:"Мережевий індивід, цифрова ідентичність, платформна взаємодія та розподілена агентність."},
+  THEY:{code:"00", color:"var(--they)",uk:"Вони · розподілений інтелект", title:"Постання постіндивідуального й постколективного інтелекту: розподілених, планетарних і мультиагентних систем", desc:"Горизонт постіндивідуального й постколективного інтелекту, мультиагентних, біоцифрових і планетарних систем."}
+};
+var WHERE_META = {
+  EAST: {code:"10", uk:"Схід",  desc:"Початок, поява, відкриття, орієнтація та запуск нового режиму."},
+  SOUTH:{code:"11", uk:"Південь", desc:"Зростання, експансія, прискорення, концентрація та консолідація."},
+  WEST: {code:"01", uk:"Захід", desc:"Рефлексія, переоцінка, перенапруження, спад і трансформація."},
+  NORTH:{code:"00", uk:"Північ", desc:"Латентність, збереження, згортання, очікування та підготовка нового циклу."}
+};
+var WHEN_META = {
+  SPRING:{code:"10", uk:"Весна", color:"var(--spring)", desc:"Зародження, відновлення, поява нових можливостей."},
+  SUMMER:{code:"11", uk:"Літо", color:"var(--summer)", desc:"Розквіт, розширення, максимальна активність."},
+  AUTUMN:{code:"01", uk:"Осінь", color:"var(--autumn)", desc:"Зрілість, наслідки зростання, суперечності та відбір."},
+  WINTER:{code:"00", uk:"Зима", color:"var(--winter)", desc:"Виснаження, згортання, збереження залишкових структур і латентність."}
+};
+var GROUP_TITLES = {
+  "ME|EAST":"Постання й орієнтація","ME|SOUTH":"Зростання, експансія та консолідація","ME|WEST":"Рефлексія, занепад і переорієнтація","ME|NORTH":"Латентність, збереження та зародкові стани",
+  "WE|EAST":"Відродження, дослідження та оновлення","WE|SOUTH":"Індустріалізація, експансія та прискорення","WE|WEST":"Рефлексія, системи та складність","WE|NORTH":"Латентність, цифрове зерно та передмережевий стан",
+  "YOU|EAST":"Цифрова весна та зв'язність","YOU|SOUTH":"Прискорення, достаток і перевантаження","YOU|WEST":"Рефлексія, межі та переоцінка","YOU|NORTH":"Латентність, прото-ШІ та передсинтез",
+  "THEY|EAST":"Весна колективного інтелекту","THEY|SOUTH":"Експансія синтетичного життя","THEY|WEST":"Рефлексія планетарного розуму","THEY|NORTH":"Латентність перед наступною Монадою"
+};
+/* [code, who, where, when, description] — порядок = порядок читання атласу */
+var RAW = [
+["101010","ME","EAST","SPRING","Постання свідомості; ранні знаряддя; протоагентність"],
+["101011","ME","EAST","SUMMER","Міфологічне розквітання; племінна згуртованість; ритуальні системи"],
+["101001","ME","EAST","AUTUMN","Урбанізація; соціальна стратифікація; ранні держави"],
+["101000","ME","EAST","WINTER","Розпад ранніх цивілізацій; екологічне перезавантаження"],
+["101110","ME","SOUTH","SPRING","Аграрна революція; надлишок; осілі поселення"],
+["101111","ME","SOUTH","SUMMER","Імперська експансія; письмо; бюрократія"],
+["101101","ME","SOUTH","AUTUMN","Перенапруження імперій; фрагментація; занепад"],
+["101100","ME","SOUTH","WINTER","Темні віки; скорочення; втрата частини культурної пам'яті"],
+["100110","ME","WEST","SPRING","Відновлення; локальні культури; рання філософія"],
+["100111","ME","WEST","SUMMER","Класичний розквіт; зародження науки; раціональність"],
+["100101","ME","WEST","AUTUMN","Пізньокласичний занепад; внутрішні суперечності"],
+["100100","ME","WEST","WINTER","Цивілізаційна зима; розпад класичного світу"],
+["100010","ME","NORTH","SPRING","Монастирське збереження знань; повільна відбудова"],
+["100011","ME","NORTH","SUMMER","Середньовічний синтез; феодальний порядок; схоластика"],
+["100001","ME","NORTH","AUTUMN","Пізньосередньовічна напруга; чума; системні тріщини"],
+["100000","ME","NORTH","WINTER","Передренесансний застій; очікування нового імпульсу"],
+["111010","WE","EAST","SPRING","Ренесанс; гуманізм; повторне відкриття знань"],
+["111011","WE","EAST","SUMMER","Наукова революція; метод; спостереження"],
+["111001","WE","EAST","AUTUMN","Просвітництво; раціоналізм; політична теорія"],
+["111000","WE","EAST","WINTER","Криза розуму; революції; нестабільність"],
+["111110","WE","SOUTH","SPRING","Промислова революція; механізація; фабрики"],
+["111111","WE","SOUTH","SUMMER","Глобальні імперії; масове суспільство; модерність"],
+["111101","WE","SOUTH","AUTUMN","Надвиробництво; світові війни; системне перенапруження"],
+["111100","WE","SOUTH","WINTER","Післявоєнне виснаження; холодновоєнний застій"],
+["110110","WE","WEST","SPRING","Відбудова; інституції; глобальний порядок"],
+["110111","WE","WEST","SUMMER","Теорія інформації; кібернетика; обчислення"],
+["110101","WE","WEST","AUTUMN","Пізньоіндустріальний занепад; екологічна напруга"],
+["110100","WE","WEST","WINTER","Системна крихкість; передцифрова стагнація"],
+["110010","WE","NORTH","SPRING","Ранні обчислення; ізольовані машини"],
+["110011","WE","NORTH","SUMMER","Персональні комп'ютери; протомережі"],
+["110001","WE","NORTH","AUTUMN","Фрагментовані цифрові культури; передінтернетний хаос"],
+["110000","WE","NORTH","WINTER","Пороговий момент; очікування глобального з'єднання"],
+["011010","YOU","EAST","SPRING","Постання інтернету; глобальне з'єднання"],
+["011011","YOU","EAST","SUMMER","Розширення вебу; ранні платформи; відкрита культура"],
+["011001","YOU","EAST","AUTUMN","Піднесення соціальних медіа; перформативність ідентичності"],
+["011000","YOU","EAST","WINTER","Цифрова втома; фрагментація; ехокамери"],
+["011110","YOU","SOUTH","SPRING","Мобільна революція; постійна підключеність"],
+["011111","YOU","SOUTH","SUMMER","Домінування платформ; алгоритмізація повсякденності"],
+["011101","YOU","SOUTH","AUTUMN","Криза уваги; дезінформація; перевантаження"],
+["011100","YOU","SOUTH","WINTER","Вигорання; відхід; цифрова зима"],
+["010110","YOU","WEST","SPRING","Цифровий мінімалізм; усвідомлення приватності"],
+["010111","YOU","WEST","SUMMER","Етичні технології; рухи децентралізації"],
+["010101","YOU","WEST","AUTUMN","Постплатформна фрагментація; мікрокультури"],
+["010100","YOU","WEST","WINTER","Розпад застарілих платформ; перезавантаження ідентичності"],
+["010010","YOU","NORTH","SPRING","Ранні інструменти ШІ; доповнення людських можливостей"],
+["010011","YOU","NORTH","SUMMER","Інтеграція ШІ; гібридні робочі процеси"],
+["010001","YOU","NORTH","AUTUMN","Насичення ШІ; спад граничної корисності"],
+["010000","YOU","NORTH","WINTER","Плато перед AGI; очікування синтезу"],
+["001010","THEY","EAST","SPRING","Координація мультиагентних систем; спільне пізнання"],
+["001011","THEY","EAST","SUMMER","Синтетичні культури; емерджентні норми"],
+["001001","THEY","EAST","AUTUMN","Розподілене врядування; адаптивні системи"],
+["001000","THEY","EAST","WINTER","Розпад жорстких структур; плинність"],
+["001110","THEY","SOUTH","SPRING","Біоцифрова інтеграція; живі мережі"],
+["001111","THEY","SOUTH","SUMMER","Планетарна оптимізація; інтелект ресурсів"],
+["001101","THEY","SOUTH","AUTUMN","Надмірна оптимізація; крихкість; системна напруга"],
+["001100","THEY","SOUTH","WINTER","Глобальна корекція; адаптивна зима"],
+["000110","THEY","WEST","SPRING","Екологічна свідомість; планетарна етика"],
+["000111","THEY","WEST","SUMMER","Регенеративні системи; довгострокове мислення"],
+["000101","THEY","WEST","AUTUMN","Занепад екстрактивних моделей; культурний зсув"],
+["000100","THEY","WEST","WINTER","Кінець антропоцентризму; тиха трансформація"],
+["000010","THEY","NORTH","SPRING","Глибока латентність; повільна когерентність"],
+["000011","THEY","NORTH","SUMMER","Прото-постлюдський синтез; нові зародки"],
+["000001","THEY","NORTH","AUTUMN","Розчинення старих категорій; передпостання"],
+["000000","THEY","NORTH","WINTER","Термінальна зима; поріг наступного циклу"]
+];
+var STATES = RAW.map(function(r,i){
+  var parts = r[4].split(";").map(function(s){return s.trim();});
+  return {code:r[0], who:r[1], where:r[2], when:r[3], desc:r[4], title:parts[0], points:parts, idx:i, dec:parseInt(r[0],2)};
+});
+var BY_CODE = {}; STATES.forEach(function(s){ BY_CODE[s.code]=s; });
+function findState(who,where,when){ for(var i=0;i<STATES.length;i++){ var s=STATES[i]; if(s.who===who&&s.where===where&&s.when===when) return s; } return null; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* ================= CUBE SVG ================= */
+(function(){
+  var svg = document.getElementById("cubeSvg");
+  var NS = "http://www.w3.org/2000/svg";
+  function pt(x,y){ return [x,y]; }
+  function lerp(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]; }
+  function line(p1,p2,stroke,w,op){
+    var el=document.createElementNS(NS,"line");
+    el.setAttribute("x1",p1[0]); el.setAttribute("y1",p1[1]); el.setAttribute("x2",p2[0]); el.setAttribute("y2",p2[1]);
+    el.setAttribute("stroke",stroke); el.setAttribute("stroke-width",w); el.setAttribute("opacity",op);
+    svg.appendChild(el);
+  }
+  function poly(points,fill,stroke){
+    var el=document.createElementNS(NS,"polygon");
+    el.setAttribute("points",points.map(function(p){return p[0]+","+p[1];}).join(" "));
+    el.setAttribute("fill",fill); if(stroke){ el.setAttribute("stroke",stroke); el.setAttribute("stroke-width","2"); el.setAttribute("stroke-linejoin","round"); }
+    svg.appendChild(el);
+  }
+  function text(x,y,str,size,anchor,weight){
+    var el=document.createElementNS(NS,"text");
+    el.setAttribute("x",x); el.setAttribute("y",y); el.setAttribute("font-size",size);
+    el.setAttribute("text-anchor",anchor||"middle"); el.setAttribute("font-family","JetBrains Mono, monospace");
+    el.setAttribute("font-weight",weight||"700"); el.setAttribute("fill","currentColor");
+    el.textContent=str; svg.appendChild(el);
+  }
+  var T=pt(170,26), R=pt(292,92), B=pt(170,158), L=pt(48,92), D=118;
+  var Td=pt(T[0],T[1]+D), Rd=pt(R[0],R[1]+D), Bd=pt(B[0],B[1]+D), Ld=pt(L[0],L[1]+D);
+  poly([L,B,Bd,Ld],"rgba(30,107,74,.16)");
+  poly([B,R,Rd,Bd],"rgba(36,86,166,.16)");
+  poly([T,R,B,L],"rgba(180,80,29,.14)");
+  var i,t;
+  for(i=1;i<4;i++){ t=i/4;
+    line(lerp(T,L,t), lerp(R,B,t), "currentColor", 1, .28);
+    line(lerp(T,R,t), lerp(L,B,t), "currentColor", 1, .28);
+    line(lerp(L,B,t), lerp(Ld,Bd,t), "currentColor", 1, .28);
+    line(lerp(L,Ld,t), lerp(B,Bd,t), "currentColor", 1, .22);
+    line(lerp(B,R,t), lerp(Bd,Rd,t), "currentColor", 1, .28);
+    line(lerp(B,Bd,t), lerp(R,Rd,t), "currentColor", 1, .22);
+  }
+  poly([T,R,B,L],"none","currentColor"); poly([L,B,Bd,Ld],"none","currentColor"); poly([B,R,Rd,Bd],"none","currentColor");
+  text(170,14,"WHERE →",12.5);
+  text(26,215,"WHO ↘",12.5);
+  text(322,215,"WHEN ↓",12.5,"end");
+  text(170,322,"4 × 4 × 4 = 64 комірки-стани",12,"middle","500");
+})();
+
+/* ================= CONSTRUCTOR ================= */
+var sel = {who:"YOU", where:"NORTH", when:"SUMMER"};
+function buildSeg(elId, order, meta, key, cls){
+  var el = document.getElementById(elId);
+  order.forEach(function(v){
+    var b = document.createElement("button");
+    b.type="button"; b.dataset.val=v; b.setAttribute("aria-pressed", sel[key]===v ? "true":"false");
+    var uk = meta[v].uk || "";
+    b.innerHTML = "<span>"+v+(uk ? " <small>· "+esc(uk)+"</small>" : "")+"</span><span class='bcode'>біграма "+meta[v].code+"</span>";
+    b.addEventListener("click", function(){ sel[key]=v; syncSegs(); updateConstructor(); });
+    el.appendChild(b);
+  });
+}
+function syncSegs(){
+  [["segWho","who"],["segWhere","where"],["segWhen","when"]].forEach(function(pair){
+    var el=document.getElementById(pair[0]);
+    Array.prototype.forEach.call(el.children, function(b){ b.setAttribute("aria-pressed", b.dataset.val===sel[pair[1]] ? "true":"false"); });
+  });
+}
+buildSeg("segWho", WHO_ORDER, WHO_META, "who");
+buildSeg("segWhere", WHERE_ORDER, WHERE_META, "where");
+buildSeg("segWhen", WHEN_ORDER, WHEN_META, "when");
+
+var currentState = null;
+function updateConstructor(){
+  var s = findState(sel.who, sel.where, sel.when);
+  currentState = s;
+  var bitsEl = document.getElementById("bitsDisplay");
+  var groups = [
+    {cls:"who", label:"WHO", val:s.who, code:WHO_META[s.who].code},
+    {cls:"where", label:"WHERE", val:s.where, code:WHERE_META[s.where].code},
+    {cls:"when", label:"WHEN", val:s.when, code:WHEN_META[s.when].code}
+  ];
+  bitsEl.innerHTML = groups.map(function(g){
+    return "<div class='bit-group "+g.cls+"'><div class='bits-row'>"+
+      g.code.split("").map(function(bit){ return "<div class='bit'>"+bit+"</div>"; }).join("")+
+      "</div><div class='bg-label'>"+g.label+"</div><div class='bg-val'>"+g.val+"</div></div>";
+  }).join("");
+  document.getElementById("resCoords").textContent = s.who+" / "+s.where+" / "+s.when+"  ·  "+s.code;
+  document.getElementById("resTitle").textContent = s.title;
+  document.getElementById("resDesc").textContent = s.desc+".";
+  document.getElementById("resDec").textContent = "Десяткове значення code6 = "+s.dec+" · група: "+GROUP_TITLES[s.who+"|"+s.where]+" · цикл: "+WHO_META[s.who].uk;
+  highlightMinimap();
+}
+document.getElementById("openFromConstructor").addEventListener("click", function(){ if(currentState) openPanel(currentState); });
+document.getElementById("copyCode").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Код "+currentState.code+" скопійовано ✓"; setTimeout(function(){ btn.textContent="Скопіювати код"; }, 2200); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(currentState.code).then(done, done); } else { done(); }
+});
+document.getElementById("decodeBtn").addEventListener("click", decode);
+document.getElementById("codeInput").addEventListener("keydown", function(e){ if(e.key==="Enter") decode(); });
+function decode(){
+  var v = document.getElementById("codeInput").value.trim();
+  var err = document.getElementById("decodeErr");
+  if(!/^[01]{6}$/.test(v)){ err.textContent = "Потрібно рівно 6 символів: лише 0 та 1."; return; }
+  var s = BY_CODE[v];
+  if(!s){ err.textContent = "Стан із таким кодом не знайдено."; return; }
+  err.textContent = "";
+  sel = {who:s.who, where:s.where, when:s.when};
+  syncSegs(); updateConstructor(); openPanel(s);
+}
+
+/* ================= MINIMAP ================= */
+function renderMinimap(){
+  var root = document.getElementById("minimapGrid");
+  root.innerHTML = WHO_ORDER.map(function(w){
+    var cells = STATES.filter(function(s){return s.who===w;}).map(function(s){
+      return "<button type='button' class='mm-cell' data-code='"+s.code+"' style='--sc:"+WHEN_META[s.when].color+"' title='"+s.code+" · "+s.who+" / "+s.where+" / "+s.when+" — "+esc(s.title)+"' aria-label='Стан "+s.code+", "+esc(s.title)+"'>"+s.code.slice(0,3)+"<br>"+s.code.slice(3)+"</button>";
+    }).join("");
+    return "<div class='mm-group'><h4 style='color:"+WHO_META[w].color+"'>"+w+" <span class='mono'>біграма "+WHO_META[w].code+"</span></h4><div class='mm-sub'>"+esc(WHO_META[w].uk)+" · 16 станів</div><div class='mm-grid'>"+cells+"</div></div>";
+  }).join("");
+  Array.prototype.forEach.call(root.querySelectorAll(".mm-cell"), function(c){
+    c.addEventListener("click", function(){ openPanel(BY_CODE[c.dataset.code]); });
+  });
+}
+function highlightMinimap(){
+  Array.prototype.forEach.call(document.querySelectorAll(".mm-cell"), function(c){
+    c.classList.toggle("sel", currentState && c.dataset.code===currentState.code);
+  });
+}
+renderMinimap();
+
+/* ================= ATLAS ================= */
+var filters = {who:"ALL", where:"ALL", when:"ALL", q:""};
+var viewMode = "matrix";
+function chipRow(elId, values, metaFn, key, dataAttr){
+  var el = document.getElementById(elId);
+  var all = document.createElement("span");
+  var vals = ["ALL"].concat(values);
+  el.innerHTML = vals.map(function(v){
+    var label = v==="ALL" ? "Усі" : v;
+    var attr = dataAttr ? " data-who='"+v+"'" : "";
+    return "<button type='button' class='chip' data-val='"+v+"'"+attr+" aria-pressed='"+(filters[key]===v)+"'>"+label+"</button>";
+  }).join(" ");
+  Array.prototype.forEach.call(el.querySelectorAll(".chip"), function(ch){
+    ch.addEventListener("click", function(){
+      filters[key] = ch.dataset.val;
+      Array.prototype.forEach.call(el.querySelectorAll(".chip"), function(c){ c.setAttribute("aria-pressed", c===ch ? "true":"false"); });
+      renderAtlas();
+    });
+  });
+}
+chipRow("fWho", WHO_ORDER, null, "who", true);
+chipRow("fWhere", WHERE_ORDER, null, "where", false);
+chipRow("fWhen", WHEN_ORDER, null, "when", false);
+document.getElementById("searchInput").addEventListener("input", function(){ filters.q = this.value.trim().toLowerCase(); renderAtlas(); });
+document.getElementById("viewMatrix").addEventListener("click", function(){ setView("matrix"); });
+document.getElementById("viewFlat").addEventListener("click", function(){ setView("flat"); });
+function setView(m){
+  viewMode = m;
+  document.getElementById("viewMatrix").setAttribute("aria-pressed", m==="matrix");
+  document.getElementById("viewFlat").setAttribute("aria-pressed", m==="flat");
+  renderAtlas();
+}
+function matches(s){
+  if(filters.who!=="ALL" && s.who!==filters.who) return false;
+  if(filters.where!=="ALL" && s.where!==filters.where) return false;
+  if(filters.when!=="ALL" && s.when!==filters.when) return false;
+  if(filters.q){
+    var hay = (s.code+" "+s.who+" "+s.where+" "+s.when+" "+s.desc+" "+WHERE_META[s.where].uk+" "+WHEN_META[s.when].uk).toLowerCase();
+    if(hay.indexOf(filters.q)===-1) return false;
+  }
+  return true;
+}
+function stateCard(s){
+  return "<button type='button' class='state-card' data-code='"+s.code+"' style='--sc:"+WHEN_META[s.when].color+"'>"+
+    "<span class='sc-code'><span>"+s.code+" · №"+s.dec+"</span><span class='season'>"+s.when+" · "+WHEN_META[s.when].uk+"</span></span>"+
+    "<span class='sc-title'>"+esc(s.title)+"</span>"+
+    "<span class='sc-desc'>"+esc(s.points.slice(1).join("; "))+"</span></button>";
+}
+function renderAtlas(){
+  var root = document.getElementById("atlasRoot");
+  var visible = STATES.filter(matches);
+  document.getElementById("countLine").innerHTML = "Показано <b>"+visible.length+"</b> з 64 станів"+(visible.length<64 ? " · <a href='#atlas' id='resetFilters'>скинути фільтри</a>" : "");
+  var reset = document.getElementById("resetFilters");
+  if(reset) reset.addEventListener("click", function(e){
+    e.preventDefault();
+    filters = {who:"ALL", where:"ALL", when:"ALL", q:""};
+    document.getElementById("searchInput").value = "";
+    ["fWho","fWhere","fWhen"].forEach(function(id){
+      Array.prototype.forEach.call(document.getElementById(id).querySelectorAll(".chip"), function(c){ c.setAttribute("aria-pressed", c.dataset.val==="ALL" ? "true":"false"); });
+    });
+    renderAtlas();
+  });
+  if(!visible.length){
+    root.innerHTML = "<div class='empty-note'>За цими фільтрами станів немає. Спробуйте послабити умови пошуку.</div>";
+    syncMinimapDim(); return;
+  }
+  if(viewMode==="flat"){
+    root.innerHTML = "<div class='flat-grid'>"+visible.map(function(s){
+      return stateCard(s).replace("class='state-card'", "class='state-card' data-coords='"+s.who+" / "+s.where+"'");
+    }).join("")+"</div>";
+  } else {
+    root.innerHTML = WHO_ORDER.filter(function(w){ return filters.who==="ALL" || filters.who===w; }).map(function(w){
+      var wStates = visible.filter(function(s){ return s.who===w; });
+      if(!wStates.length) return "";
+      var cols = WHERE_ORDER.map(function(dir){
+        var colStates = wStates.filter(function(s){ return s.where===dir; });
+        if(!colStates.length) return "";
+        return "<div class='where-col'><h5><span>"+dir+" · "+WHERE_META[dir].uk+" <span class='mono' style='color:var(--muted)'>"+WHERE_META[dir].code+"</span><span class='wc-sub'>"+esc(GROUP_TITLES[w+"|"+dir])+"</span></span></h5>"+
+          colStates.slice().sort(function(a,b){ return WHEN_ORDER.indexOf(a.when)-WHEN_ORDER.indexOf(b.when); }).map(stateCard).join("")+"</div>";
+      }).join("");
+      return "<div class='who-block' style='--wc:"+WHO_META[w].color+"'><div class='who-head'><div class='who-badge' style='background:"+WHO_META[w].color+"'>"+w+"<small>"+WHO_META[w].code+"</small></div><div><h3>"+w+" — "+esc(WHO_META[w].title)+"</h3><p>"+esc(WHO_META[w].desc)+"</p></div></div><div class='matrix'>"+cols+"</div></div>";
+    }).join("");
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".state-card"), function(c){
+    c.addEventListener("click", function(){ openPanel(BY_CODE[c.dataset.code]); });
+  });
+  syncMinimapDim();
+}
+function syncMinimapDim(){
+  var anyFilter = filters.who!=="ALL"||filters.where!=="ALL"||filters.when!=="ALL"||filters.q;
+  Array.prototype.forEach.call(document.querySelectorAll(".mm-cell"), function(c){
+    var s = BY_CODE[c.dataset.code];
+    c.classList.toggle("dim", anyFilter && !matches(s));
+  });
+}
+renderAtlas();
+updateConstructor();
+
+/* ================= AXES CARDS ================= */
+(function(){
+  var root = document.getElementById("axesGrid");
+  var cards = [
+    {tag:"Вісь 1 · режим суб'єктності", name:"WHO — хто діє?", items: WHO_ORDER.map(function(v){ return {n:v, c:WHO_META[v].code, d:WHO_META[v].desc}; })},
+    {tag:"Вісь 2 · структурний рух", name:"WHERE — куди розгортається?", items: WHERE_ORDER.map(function(v){ return {n:v+" · "+WHERE_META[v].uk, c:WHERE_META[v].code, d:WHERE_META[v].desc}; })},
+    {tag:"Вісь 3 · сезонна фаза", name:"WHEN — яка фаза процесу?", items: WHEN_ORDER.map(function(v){ return {n:v+" · "+WHEN_META[v].uk, c:WHEN_META[v].code, d:WHEN_META[v].desc}; })}
+  ];
+  root.innerHTML = cards.map(function(card){
+    return "<div class='axis-card'><div class='axis-tag'>"+card.tag+"</div><h3>"+card.name+"</h3><ul>"+
+      card.items.map(function(it){ return "<li><b>"+it.n+"</b><span class='mono'>біграма "+it.c+"</span><p>"+esc(it.d)+"</p></li>"; }).join("")+
+      "</ul></div>";
+  }).join("");
+})();
+
+/* ================= ACCORDIONS ================= */
+(function(){
+  var items = [
+    {t:"Принципи інтерпретації (розд. 8)", b:"<ul><li><b>Людство як цілісна система.</b> «Єдиний організм» — метафора системної взаємозалежності, а не буквальна біологічна класифікація.</li><li><b>Співіснування режимів.</b> Нові режими виникають поверх попередніх, перебудовують їх і залежать від них.</li><li><b>Відкритість майбутнього.</b> THEY — концептуальний горизонт можливих форм, а не прогноз неминучого переходу.</li><li><b>Контекстуальність.</b> Одна й та сама координата може мати різні прояви в різних суспільствах — з огляду на географію, культуру, технології, екологію, демографію й час.</li><li><b>Без телеологічної шкали.</b> Коди не є оцінкою «вищого» чи «нижчого»: зміна режиму несе і можливості, і ризики та втрати.</li></ul>"},
+    {t:"Відношення до SUBIT-TETRAKSIS, SUBIT-64 та SUBIT-ADASTRA (розд. 7)", b:"<ul><li><b>SUBIT-TETRAKSIS</b> задає онтологічну організацію та канонічну біграмну основу.</li><li><b>SUBIT-64</b> надає координатний простір WHO × WHERE × WHEN із 64 станів.</li><li><b>Human Evolution Genome</b> інтерпретує цей простір у домені еволюції людства.</li><li><b>SUBIT-ADASTRA</b> забезпечує дослідницьку архітектуру для вивчення відношень між HEG та іншими доменами.</li></ul><p style='margin-top:8px'>Чотири цикли WHO не слід ототожнювати з чотирма рівнями AD ASTRA (MICRO / MESO / MACRO / META): відповідності між ними потребують окремого обґрунтування.</p>"},
+    {t:"Межі застосування та застереження (розд. 10)", b:"<ul><li>HEG не замінює дисциплінарні історичні, антропологічні чи природничі теорії.</li><li>Модель не встановлює єдиного універсального темпу розвитку людства.</li><li>Стан не слід ототожнювати з конкретною цивілізацією, державою, культурою або технологією.</li><li>Не можна виводити причинність із самого збігу координат.</li><li>Сезонні метафори не є фізичними або біологічними законами історії.</li><li>Майбутні стани THEY не слід подавати як установлені факти.</li><li>Відсутність явища в атласі не доводить його неможливості — вона може вказувати на неповноту інтерпретації.</li><li>Розширення мають зберігати відмінність між канонічним кодуванням і доменним тлумаченням.</li></ul>"},
+    {t:"Що може додати версія 1.1+ (розд. 11)", b:"<p>Версія 1.0 фіксує координатну архітектуру, чотири цикли WHO, сезонно-напрямну інтерпретацію та канонічний атлас. Подальші розширення можуть додати:</p><ul><li>джерельно підтверджені історичні приклади для кожного стану;</li><li>регіональні та цивілізаційні траєкторії;</li><li>модель переходів і граф суміжності;</li><li>часові інтервали та невизначеність;</li><li>конкуруючі інтерпретації одного стану;</li><li>відношення HEG до інших доменних геномів;</li><li>формальні критерії перевірки й спростування гіпотез.</li></ul><p style='margin-top:8px'>Зміни координатної системи потребують окремої версії SUBIT-64 / TETRAKSIS; зміни доменного тлумачення — нової версії HEG із журналом змін.</p>"},
+    {t:"Епістемічна дисципліна (розд. 9)", b:"<p>Присвоєння явищу координати не є емпіричним доказом історичної періодизації, а структурна узгодженість моделі не підтверджує автоматично її причинних пояснень. Для кожного історичного твердження необхідно зберігати походження джерела, часові межі, географію, ступінь певності та можливі альтернативні інтерпретації.</p>"}
+  ];
+  document.getElementById("accRoot").innerHTML = items.map(function(it, i){
+    return "<details class='acc'"+(i===0?" open":"")+"><summary>"+it.t+"<span class='plus'>+</span></summary><div class='acc-body'>"+it.b+"</div></details>";
+  }).join("");
+})();
+
+/* ================= DETAIL PANEL ================= */
+var panelState = null;
+function openPanel(s){
+  panelState = s;
+  sel = {who:s.who, where:s.where, when:s.when};
+  syncSegs(); updateConstructor();
+  document.getElementById("pCode").textContent = s.code;
+  document.getElementById("pCoords").textContent = s.who+" / "+s.where+" / "+s.when;
+  document.getElementById("pTitle").textContent = s.title;
+  document.getElementById("pGroup").textContent = "Цикл "+s.who+" · "+WHERE_META[s.where].uk+" ("+s.where+") · група «"+GROUP_TITLES[s.who+"|"+s.where]+"»";
+  document.getElementById("pBits").innerHTML = [
+    {axis:"WHO · суб'єктність", name:s.who, code:WHO_META[s.who].code, color:"var(--me)"},
+    {axis:"WHERE · напрям", name:s.where+" · "+WHERE_META[s.where].uk, code:WHERE_META[s.where].code, color:"var(--we)"},
+    {axis:"WHEN · сезон", name:s.when+" · "+WHEN_META[s.when].uk, code:WHEN_META[s.when].code, color:"var(--you)"}
+  ].map(function(g){
+    return "<div class='p-bit-group' style='border-top:4px solid "+g.color+"'><div class='pb-axis'>"+g.axis+"</div><div class='pb-code mono'>"+g.code+"</div><div class='pb-name'>"+g.name+"</div></div>";
+  }).join("");
+  document.getElementById("pDesc").textContent = s.desc+".";
+  var pts = document.getElementById("pPoints");
+  pts.style.setProperty("--sc", WHEN_META[s.when].color);
+  pts.innerHTML = s.points.map(function(p){ return "<li>"+esc(p)+"</li>"; }).join("");
+  document.getElementById("pDec").textContent = s.dec+" / 63";
+  document.getElementById("pPos").textContent = (s.idx+1)+" з 64";
+  document.getElementById("pWho").textContent = s.who+" · "+WHO_META[s.who].uk;
+  document.getElementById("pWhereGroup").textContent = GROUP_TITLES[s.who+"|"+s.where];
+  var nb = STATES.filter(function(x){ return x.who===s.who && x.where===s.where && x.code!==s.code; })
+    .sort(function(a,b){ return WHEN_ORDER.indexOf(a.when)-WHEN_ORDER.indexOf(b.when); });
+  document.getElementById("pNeighbors").innerHTML = nb.map(function(x){
+    return "<button type='button' class='nb-btn' data-code='"+x.code+"'><span class='mono'>"+x.code+" · "+x.when+"</span>"+esc(x.title)+"</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#pNeighbors .nb-btn"), function(b){
+    b.addEventListener("click", function(){ openPanel(BY_CODE[b.dataset.code]); document.getElementById("panel").scrollTop = 0; });
+  });
+  document.getElementById("panel").classList.add("open");
+  document.getElementById("panel").setAttribute("aria-hidden","false");
+  document.getElementById("backdrop").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closePanel(){
+  document.getElementById("panel").classList.remove("open");
+  document.getElementById("panel").setAttribute("aria-hidden","true");
+  document.getElementById("backdrop").classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("closePanel").addEventListener("click", closePanel);
+document.getElementById("backdrop").addEventListener("click", closePanel);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closePanel(); });
+document.getElementById("prevState").addEventListener("click", function(){ if(panelState) openPanel(STATES[(panelState.idx+63)%64]); });
+document.getElementById("nextState").addEventListener("click", function(){ if(panelState) openPanel(STATES[(panelState.idx+1)%64]); });
+</script>
+</body>
+</html>
