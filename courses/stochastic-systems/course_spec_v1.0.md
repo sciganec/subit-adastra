@@ -1,172 +1,184 @@
-# Course Specification v1.0
+# Специфікація курсу v1.0
 
-## 1. Identity
+## 1. Ідентифікація
 
-- **Title:** Stochastic Systems: Processes, Dynamics, and Complex Systems
-- **Ukrainian title:** Стохастичні системи: процеси, динаміка та складні системи
-- **Course ID:** SUBIT-ADASTRA-COURSE-STOCHASTIC-SYSTEMS
-- **Version:** 1.0
-- **Status:** Approved curriculum
-- **Research hub:** SUBIT-ADASTRA
-- **Primary language:** English; Ukrainian companion materials are permitted.
-- **Level:** Upper-undergraduate to graduate, with optional advanced extensions.
-- **Recommended format:** 24 modules; adaptable to a 14–16 week semester or a self-paced research course.
+- **Назва:** Стохастичні системи: процеси, динаміка та складні системи.
+- **Англомовна назва:** Stochastic Systems: Processes, Dynamics, and Complex Systems.
+- **Ідентифікатор:** SUBIT-ADASTRA-COURSE-STOCHASTIC-SYSTEMS.
+- **Версія:** 1.0.
+- **Статус:** Затверджена програма.
+- **Дослідницький хаб:** SUBIT-ADASTRA.
+- **Основна мова навчання:** українська.
+- **Англійська мова:** лише загальна інформація про курс, короткі анотації та міжнародне представлення.
+- **Рівень:** старші курси бакалаврату — магістратура; передбачено факультативні поглиблені теми.
+- **Рекомендований формат:** 24 модулі; курс можна адаптувати до семестру тривалістю 14–16 тижнів або самостійного дослідницького навчання.
 
-## 2. Rationale and scope
+## 2. Обґрунтування та предметна область
 
-The course presents stochastic processes as mathematical objects used to describe systems evolving under probabilistic laws. It connects probability foundations with discrete-time and continuous-time processes, stochastic calculus, stochastic differential equations, spatial and interacting systems, filtering and control, computational methods, and selected contemporary research areas.
+Курс розглядає випадкові процеси як математичні об'єкти для опису систем, що еволюціонують відповідно до ймовірнісних закономірностей. Він поєднує основи теорії ймовірностей із дискретними та неперервними процесами, стохастичним численням, стохастичними диференціальними рівняннями, просторовими й взаємодіючими системами, фільтрацією, керуванням, обчислювальними методами та вибраними сучасними дослідницькими напрямами.
 
-The title deliberately extends beyond the traditional label *Theory of Stochastic Processes*. Modern work increasingly connects process theory to stochastic analysis, rough paths, stochastic partial differential equations, nonequilibrium thermodynamics, collective dynamics, and generative machine learning. These are connected fields, not interchangeable topics; their assumptions and mathematical tools are made explicit.
+Назва курсу ширша за традиційну назву «Теорія випадкових процесів», оскільки сучасні дослідження пов'язують цю теорію зі стохастичним аналізом, теорією rough paths, стохастичними рівняннями в частинних похідних, нерівноважною термодинамікою, колективною динамікою та генеративним машинним навчанням. Це пов'язані, але не тотожні напрями; їхні припущення й математичні інструменти розглядаються окремо.
 
-The course is not intended to turn every phenomenon into a stochastic model. It teaches when a stochastic description is justified, what it captures, what it omits, and how its conclusions depend on assumptions and evidence.
+Мета курсу — не перетворювати кожне явище на стохастичну модель. Він навчає визначати, коли стохастичний опис виправданий, що саме він відображає, що залишає поза увагою та від яких припущень і даних залежать висновки.
 
-## 3. Aims
+## 3. Мета та завдання
 
-Students will learn to:
-1. formulate probability spaces and random variables rigorously;
-2. identify and analyse discrete- and continuous-time stochastic processes;
-3. use Markov, Poisson, martingale, Brownian, and diffusion models;
-4. understand the mathematical basis of stochastic integration and SDEs;
-5. connect stochastic processes with generators, semigroups, and evolution equations;
-6. recognize memory, spatial dependence, interaction, and collective effects;
-7. implement and evaluate computational stochastic models;
-8. critically assess applications in biology, neuroscience, physics, cosmology, and machine learning;
-9. distinguish established mathematical results from modelling assumptions, analogies, and open research hypotheses.
+Слухачі мають навчитися:
+1. строго формулювати ймовірнісні простори та випадкові величини;
+2. визначати й аналізувати дискретні та неперервні випадкові процеси;
+3. застосовувати моделі Маркова, Пуассона, мартингалів, броунівського руху та дифузії;
+4. розуміти математичні основи стохастичного інтегрування та стохастичних диференціальних рівнянь;
+5. пов'язувати генератори й напівгрупи з рівняннями еволюції;
+6. розпізнавати пам'ять, просторову залежність, взаємодію та колективні ефекти;
+7. реалізовувати й оцінювати обчислювальні стохастичні моделі;
+8. критично аналізувати застосування в біології, нейронауці, фізиці, космології та машинному навчанні;
+9. відрізняти доведені математичні результати від модельних припущень, аналогій і відкритих гіпотез.
 
-## 4. Prerequisites
+## 4. Необхідна підготовка
 
-### Required
-- Single-variable and multivariable calculus.
-- Linear algebra, including eigenvalues, eigenvectors, and matrix operations.
-- Introductory probability and statistics.
-- Basic differential equations.
-- Ability to program at an introductory level (Python is recommended, but the course is language-agnostic).
+### Обов'язкова
+- Диференціальне та інтегральне числення функцій однієї й багатьох змінних.
+- Лінійна алгебра, зокрема власні значення, власні вектори та матричні операції.
+- Вступ до теорії ймовірностей і математичної статистики.
+- Основи диференціальних рівнянь.
+- Початкові навички програмування (рекомендовано Python; курс не прив'язаний до однієї мови).
 
-### Strongly recommended
-- Real analysis: sequences, continuity, integration, and convergence.
-- Basic measure and integration concepts.
-- Familiarity with numerical computation and data visualization.
+### Бажана
+- Дійсний аналіз: послідовності, неперервність, інтегрування та збіжність.
+- Базові поняття теорії міри й інтеграла.
+- Досвід чисельних обчислень і візуалізації даних.
 
-### Bridging material
-Students without measure-theoretic probability may use an initial bridge covering sets, sigma-algebras, measures, measurable functions, and Lebesgue integration. The bridge supplements but does not replace the formal foundations in Modules 2–4.
+### Підготовчий блок
+Для слухачів без вимірнісної теорії ймовірностей передбачено вступний матеріал про множини, σ-алгебри, міри, вимірні функції та інтеграл Лебега. Він доповнює, але не замінює формальний виклад у модулях 2–4.
 
-## 5. Learning outcomes
+## 5. Результати навчання
 
-On successful completion, a student should be able to:
+Після успішного завершення курсу слухач має вміти:
 
-- **LO1 — Foundations:** define probability spaces, random variables, distributions, conditional expectation, independence, and modes of convergence.
-- **LO2 — Process structure:** describe a stochastic process through its index set, state space, finite-dimensional distributions, paths, and dependence structure.
-- **LO3 — Discrete models:** analyse random walks, Markov chains, stationary distributions, Poisson processes, renewal processes, and martingales.
-- **LO4 — Continuous models:** explain Brownian motion, stochastic integration, Itô calculus, and the formulation and solution concepts of SDEs.
-- **LO5 — Analytical connections:** relate Markov generators and semigroups to Kolmogorov equations, Fokker–Planck equations, and selected PDE methods.
-- **LO6 — Advanced structures:** identify the modelling and analytical consequences of memory, spatial dependence, interacting particles, and stochastic control.
-- **LO7 — Computation:** implement simulations, assess numerical error, estimate parameters, and communicate reproducible computational results.
-- **LO8 — Critical modelling:** state assumptions, assess limitations, distinguish correlation from causation, and interpret uncertainty appropriately.
-- **LO9 — Research synthesis:** formulate a bounded interdisciplinary question and map it to a defensible stochastic model.
-- **LO10 — SUBIT-ADASTRA contextualization:** compare selected process structures across MICRO, MESO, MACRO, and META without asserting unsupported mechanistic equivalence.
+- **РН1 — Основи:** визначати ймовірнісні простори, випадкові величини, розподіли, умовне сподівання, незалежність і типи збіжності.
+- **РН2 — Структура процесів:** описувати випадковий процес через множину індексів, простір станів, скінченновимірні розподіли, траєкторії та структуру залежностей.
+- **РН3 — Дискретні моделі:** аналізувати випадкові блукання, марковські ланцюги, стаціонарні розподіли, процеси Пуассона, процеси відновлення та мартингали.
+- **РН4 — Неперервні моделі:** пояснювати броунівський рух, стохастичне інтегрування, числення Іто та постановки й поняття розв'язку стохастичних диференціальних рівнянь.
+- **РН5 — Аналітичні зв'язки:** пов'язувати генератори й напівгрупи Маркова з рівняннями Колмогорова, Фоккера—Планка та окремими методами рівнянь у частинних похідних.
+- **РН6 — Складні структури:** визначати модельні й аналітичні наслідки пам'яті, просторової залежності, взаємодії частинок і стохастичного керування.
+- **РН7 — Обчислення:** реалізовувати моделювання, оцінювати чисельні похибки, визначати параметри та відтворювано подавати обчислювальні результати.
+- **РН8 — Критичне моделювання:** формулювати припущення, оцінювати обмеження, розрізняти кореляцію та причинність, коректно інтерпретувати невизначеність.
+- **РН9 — Дослідницький синтез:** формулювати обмежене міждисциплінарне питання та добирати для нього обґрунтовану стохастичну модель.
+- **РН10 — Контекстуалізація SUBIT-ADASTRA:** зіставляти окремі структури процесів на рівнях MICRO, MESO, MACRO та META без необґрунтованого твердження про тотожність механізмів.
 
-## 6. Curriculum architecture
+## 6. Архітектура програми
 
-The approved syllabus contains 24 modules grouped into six parts:
+Затверджена програма містить 24 модулі, об'єднані у шість частин:
 
-1. Foundations of Probability — Modules 1–4.
-2. Discrete Stochastic Processes — Modules 5–10.
-3. Continuous Stochastic Processes — Modules 11–15.
-4. Advanced Stochastic Systems — Modules 16–19.
-5. Frontiers of Stochastic Science — Modules 20–22.
-6. Computational and Interdisciplinary Research — Modules 23–24.
+1. Математичні основи теорії ймовірностей — модулі 1–4.
+2. Дискретні випадкові процеси — модулі 5–10.
+3. Неперервні випадкові процеси — модулі 11–15.
+4. Складні стохастичні системи — модулі 16–19.
+5. Передові напрями стохастичної науки — модулі 20–22.
+6. Обчислювальні методи та міждисциплінарні дослідження — модулі 23–24.
 
-The complete module-by-module scope is specified in [syllabus_v1.0.md](syllabus_v1.0.md). The six-part sequence is pedagogical rather than a claim that every topic has a single linear dependency.
+Повний зміст кожного модуля наведено у [затвердженій програмі](syllabus_v1.0.md). Послідовність є навчальною архітектурою, а не твердженням, що всі теми мають лише один лінійний шлях залежностей.
 
-## 7. Recommended delivery
+## 7. Рекомендована організація навчання
 
-A standard semester implementation may use 14–16 weeks. The 24 modules are units of content, not a requirement to teach exactly one module per week. Some foundational modules require more than one meeting; advanced topics may be selected according to the cohort.
+Стандартна семестрова реалізація може тривати 14–16 тижнів. 24 модулі є змістовими одиницями, а не вимогою викладати рівно один модуль щотижня. Деякі фундаментальні модулі потребують кількох занять; глибина сучасних тем може адаптуватися до підготовки групи.
 
-Suggested allocation:
-- Lectures and guided derivations: 40%.
-- Problem-solving sessions: 20%.
-- Computational laboratories: 20%.
-- Research discussion and project supervision: 20%.
+Орієнтовний розподіл:
+- лекції та кероване виведення результатів — 40%;
+- практичні заняття й розв'язування задач — 20%;
+- обчислювальні лабораторні — 20%;
+- обговорення досліджень і супровід проєкту — 20%.
 
-A self-paced implementation may preserve the same module sequence while allowing variable duration.
+Для самостійного навчання зберігається та сама послідовність модулів, але тривалість може бути гнучкою.
 
-## 8. Assessment framework
+## 8. Система оцінювання
 
-Recommended assessment weights (adjustable by the instructor):
-- Problem sets and mathematical exercises: 25%.
-- Computational laboratories and reproducibility: 20%.
-- Mid-course assessment: 15%.
-- Critical reading / short research commentary: 10%.
-- Final interdisciplinary project: 30%.
+Рекомендовані частки (викладач може їх адаптувати):
+- задачі та математичні вправи — 25%;
+- обчислювальні лабораторні й відтворюваність — 20%;
+- проміжне оцінювання — 15%;
+- критичний огляд літератури / короткий дослідницький коментар — 10%;
+- підсумковий міждисциплінарний проєкт — 30%.
 
-Assessment should reward correct reasoning, explicit assumptions, mathematical accuracy, interpretation, and reproducibility—not merely a plausible numerical output.
+Оцінювання має враховувати коректність міркувань, явність припущень, математичну точність, інтерпретацію та відтворюваність, а не лише правдоподібність числового результату.
 
-### Minimum completion requirements
-- Demonstrate competence in probability foundations and at least one discrete- and one continuous-time process family.
-- Submit computational work with reproducible methods and documented limitations.
-- Complete a final project that identifies the model, assumptions, evidence, and scope of conclusions.
-- Clearly label speculative cross-domain interpretations as hypotheses rather than established results.
+### Мінімальні вимоги
+- Продемонструвати володіння основами ймовірностей і принаймні одним класом дискретних та одним класом неперервних процесів.
+- Подати обчислювальну роботу з відтворюваною методикою та описом обмежень.
+- Виконати підсумковий проєкт із чітко визначеними моделлю, припущеннями, доказовою базою та межами висновків.
+- Спекулятивні міждисциплінарні інтерпретації позначати як гіпотези, а не встановлені результати.
 
-## 9. Standard lesson structure
+## 9. Єдина структура навчального заняття
 
-Every lesson follows the shared [lesson template](lesson_template.md):
-1. Learning objectives and motivating question.
-2. Conceptual introduction and intuition.
-3. Formal definitions, assumptions, propositions, and proofs.
-4. Worked examples and exercises.
-5. Computational laboratory or analytical demonstration, where appropriate.
-6. Application or interdisciplinary case study.
-7. Limitations, common errors, and interpretation.
-8. Review questions, independent work, and further reading.
+Кожне заняття створюється за [шаблоном](lesson_template.md) і містить:
+1. результати навчання та мотиваційне питання;
+2. концептуальний вступ та інтуїтивне пояснення;
+3. строгі означення, припущення, твердження й доведення;
+4. розв'язані приклади та задачі;
+5. обчислювальну лабораторну або аналітичну демонстрацію, якщо доречно;
+6. приклад застосування чи міждисциплінарний кейс;
+7. обмеження, типові помилки й інтерпретацію;
+8. контрольні питання, самостійну роботу та рекомендовану літературу.
 
-## 10. Computational practice
+## 10. Обчислювальна практика
 
-Python is recommended for numerical experiments, visualization, and reproducibility. Libraries may be used as computational tools, but students must understand the model and numerical method being applied. A software output is not a proof. Each laboratory should record:
-- model specification and parameter choices;
-- random seed and generator details where relevant;
-- algorithm and discretization method;
-- sample size and computational environment;
-- convergence or error checks;
-- uncertainty, limitations, and interpretation.
+Для чисельних експериментів, візуалізації та відтворюваності рекомендовано Python. Бібліотеки можуть використовуватися як обчислювальні інструменти, але слухач має розуміти застосовану модель і чисельний метод. Результат програмного забезпечення не є математичним доведенням.
 
-## 11. Research integration: SUBIT-ADASTRA
+Кожна лабораторна робота має фіксувати:
+- специфікацію моделі та вибір параметрів;
+- початкове зерно генератора випадкових чисел і його характеристики, якщо це доречно;
+- алгоритм і метод дискретизації;
+- обсяг вибірки та обчислювальне середовище;
+- перевірки збіжності або похибки;
+- невизначеність, обмеження та інтерпретацію.
 
-The course is hosted by SUBIT-ADASTRA and may motivate carefully scoped research questions across four levels:
+## 11. Інтеграція з дослідницькою архітектурою SUBIT-ADASTRA
 
-- **MICRO — Cellular:** stochastic gene expression, molecular reactions, biochemical networks, population variability.
-- **MESO — Consciousness:** neural spike trains, stochastic neural dynamics, sensory inference, learning, and cognitive uncertainty.
-- **MACRO — Cosmos:** stochastic fields, fluctuations, statistical physics, and probabilistic methods in cosmological modelling.
-- **META — Harmony / Algorithm / SUBIT:** formal comparison of state spaces, transition structures, histories, invariants, and model transformations.
+Курс може породжувати чітко обмежені дослідницькі питання на чотирьох рівнях:
 
-These are application domains, not claims of a universal common mechanism. Every cross-level comparison must specify the mathematical object being compared, the preserved structure, the transformation, the empirical or theoretical support, and the limits of the analogy.
+- **MICRO — Cellular:** стохастична експресія генів, молекулярні реакції, біохімічні мережі, мінливість популяцій.
+- **MESO — Consciousness:** нейронні спайкові послідовності, стохастична нейродинаміка, сенсорний висновок, навчання та когнітивна невизначеність.
+- **MACRO — Cosmos:** стохастичні поля, флуктуації, статистична фізика та ймовірнісні методи космологічного моделювання.
+- **META — Harmony / Algorithm / SUBIT:** формальне зіставлення просторів станів, структур переходів, історій, інваріантів і перетворень моделей.
 
-## 12. Methodological safeguards
+Це сфери застосування, а не твердження про існування єдиного універсального механізму. Кожне міжрівневе зіставлення має визначати математичний об'єкт, структуру, що зберігається, перетворення, теоретичне чи емпіричне обґрунтування та межі аналогії.
 
-The course adopts the following rules:
+## 12. Методологічні запобіжники
 
-1. **DO NOT COLLAPSE — CONTEXTUALIZE.** Preserve the domain-specific meaning of every model.
-2. A stochastic model is a formal description with assumptions; it is not automatically an ontological statement about the world.
-3. Randomness is not automatically equivalent to ignorance or incomplete information.
-4. The Markov property is a modelling condition, not a universal property of natural systems.
-5. A state need not encode the full history; if memory matters, represent it explicitly or justify a state augmentation.
-6. Distinguish probability of a transition, admissibility of a transition, and an actually realized trajectory.
-7. Distinguish mathematical theorem, empirical finding, modelling convention, analogy, and research hypothesis.
-8. Do not use SUBIT terminology as a substitute for standard mathematical definitions or proofs.
-9. Cross-scale similarities require operational definitions and explicit tests; visual or verbal resemblance is insufficient.
-10. Report uncertainty and model limitations rather than hiding them behind a single estimate.
+1. **DO NOT COLLAPSE — CONTEXTUALIZE.** Зберігати предметне значення кожної моделі.
+2. Стохастична модель є формальним описом із припущеннями; вона автоматично не є онтологічним твердженням про світ.
+3. Випадковість не тотожна незнанню або неповноті інформації.
+4. Марковська властивість є умовою моделі, а не універсальною властивістю природних систем.
+5. Стан не обов'язково містить повну історію; якщо пам'ять важлива, її слід явно представити або обґрунтувати розширення стану.
+6. Розрізняти ймовірність переходу, допустимість переходу та фактично реалізовану траєкторію.
+7. Відрізняти математичну теорему, емпіричний результат, модельну домовленість, аналогію та дослідницьку гіпотезу.
+8. Не використовувати термінологію SUBIT замість стандартних математичних означень і доведень.
+9. Подібності між масштабами потребують операційних означень та явних перевірок; візуальної чи словесної схожості недостатньо.
+10. Повідомляти про невизначеність і обмеження моделі, а не приховувати їх за одним числовим результатом.
 
-## 13. Versioning and change control
+## 13. Версіонування та контроль змін
 
-Version 1.0 establishes the approved curriculum and learning architecture. Changes to module titles, order, or scope should be recorded in the repository history and summarized in the course changelog. Individual lecture notes, labs, and project briefs may evolve without changing the approved syllabus unless the core learning outcomes or curriculum architecture are materially altered.
+Версія 1.0 фіксує затверджену програму й архітектуру навчання. Зміни назв, послідовності або обсягу модулів мають відображатися в історії репозиторію та стисло описуватися в журналі змін курсу. Окремі лекції, лабораторні й проєктні завдання можуть розвиватися без зміни затвердженої програми, якщо суттєво не змінюються результати навчання або архітектура курсу.
 
-## 14. Definition of completion
+## 14. Критерії готовності курсу до викладання
 
-The course is considered fully developed for delivery when each of the 24 modules has:
-- a complete lesson using the standard template;
-- a curated reading list;
-- worked examples and exercises;
-- a lab or an explicitly justified non-computational alternative;
-- assessment criteria;
-- clearly stated assumptions and limitations.
+Курс вважається повністю підготовленим до викладання, коли для кожного з 24 модулів створено:
+- повноцінне заняття за єдиним шаблоном;
+- добірку рекомендованої літератури;
+- розв'язані приклади та задачі;
+- лабораторну роботу або обґрунтовану альтернативу без обчислень;
+- критерії оцінювання;
+- чіткий опис припущень та обмежень.
 
-The approved curriculum does not imply that all lesson materials have already been authored.
+Затвердження програми не означає, що всі навчальні матеріали вже написані.
+
+## 15. Мовна політика
+
+Українська є основною мовою всіх матеріалів, призначених для навчання: лекцій, означень, математичних виведень і доведень, прикладів, задач, лабораторних робіт, методичних рекомендацій, завдань, оцінювання та глосарію.
+
+Англійська використовується лише для:
+- загального опису курсу;
+- коротких анотацій модулів і проєктів;
+- міжнародного представлення курсу.
+
+Англомовні назви наукових праць, усталені терміни, назви методів і абревіатури можуть залишатися мовою оригіналу. При першій появі спеціального терміна бажано наводити український відповідник і, за потреби, англійський термін у дужках. Код, назви бібліотек, API та технічні ідентифікатори не перекладаються.

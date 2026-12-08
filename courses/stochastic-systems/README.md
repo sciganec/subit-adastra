@@ -1,49 +1,54 @@
 # Stochastic Systems: Processes, Dynamics, and Complex Systems
 
 **Українська назва:** Стохастичні системи: процеси, динаміка та складні системи  
-**Course ID:** SUBIT-ADASTRA-COURSE-STOCHASTIC-SYSTEMS  
-**Version:** 1.0  
-**Status:** Approved curriculum  
-**Language:** English (primary); Ukrainian explanatory materials may be added  
-**Home:** [SUBIT-ADASTRA](https://github.com/sciganec/subit-adastra)
+**Ідентифікатор курсу:** SUBIT-ADASTRA-COURSE-STOCHASTIC-SYSTEMS  
+**Версія:** 1.0  
+**Статус:** Затверджена програма  
+**Основна мова навчання:** українська  
+**Міжнародна мова представлення:** англійська (лише загальна інформація та анотації)  
+**Дослідницький хаб:** [SUBIT-ADASTRA](https://github.com/sciganec/subit-adastra)
 
-## Purpose
+## Про курс
 
-A mathematically grounded course that develops probability theory into the theory, analysis, simulation, and interpretation of stochastic processes and complex stochastic systems. The course moves from measure-theoretic foundations through discrete- and continuous-time processes to contemporary research frontiers and interdisciplinary applications.
+Математично обґрунтований курс, що послідовно розвиває теорію ймовірностей у теорію, аналіз, моделювання та інтерпретацію випадкових процесів і складних стохастичних систем. Навчальна траєкторія охоплює вимірнісні основи ймовірності, дискретні та неперервні процеси, стохастичний аналіз, сучасні дослідницькі напрями й міждисциплінарні застосування.
 
-The course's mathematical core is taught on its own terms. SUBIT-ADASTRA provides a research context for comparing systems across MICRO, MESO, MACRO, and META; it does not replace established probability theory or imply that systems at different scales share identical mechanisms.
+Математичне ядро курсу викладається самостійно, відповідно до стандартів математичної дисципліни. SUBIT-ADASTRA надає дослідницький контекст для зіставлення систем рівнів MICRO, MESO, MACRO та META, але не замінює класичну теорію ймовірностей і не передбачає тотожності механізмів на різних рівнях.
 
-## Documents
+## Мовна політика
 
-- [Course specification](course_spec_v1.0.md) — scope, prerequisites, learning outcomes, delivery, assessment, and methodological principles.
-- [Approved syllabus](syllabus_v1.0.md) — the complete 24-module curriculum.
-- [Lesson template](lesson_template.md) — required structure for every lesson.
-- [References and learning resources](references.md) — foundational and advanced bibliography.
+Українська є основною мовою всіх навчальних матеріалів: лекцій, математичних пояснень, означень, доведень, прикладів, задач, лабораторних робіт, методичних рекомендацій, оцінювання та глосарію. Англійська використовується лише для загальної інформації про курс, коротких анотацій і міжнародного представлення. Назви першоджерел, усталені англомовні терміни та абревіатури можуть зберігатися мовою оригіналу; за потреби при першій згадці подається український відповідник.
 
-## Curriculum at a glance
+## Документація
 
-Six parts, 24 modules:
+- [Специфікація курсу](course_spec_v1.0.md) — цілі, передумови, результати навчання, формат, оцінювання та методологічні принципи.
+- [Затверджена програма](syllabus_v1.0.md) — повний зміст 24 модулів українською мовою.
+- [Шаблон заняття](lesson_template.md) — обов'язкова структура кожного навчального модуля.
+- [Джерела та література](references.md) — фундаментальна й спеціалізована бібліографія.
 
-1. Foundations of Probability (1–4)
-2. Discrete Stochastic Processes (5–10)
-3. Continuous Stochastic Processes (11–15)
-4. Advanced Stochastic Systems (16–19)
-5. Frontiers of Stochastic Science (20–22)
-6. Computational and Interdisciplinary Research (23–24)
+## Структура курсу
 
-## Teaching standard
+Шість частин, 24 модулі:
 
-Every module combines conceptual explanation, formal definitions and proofs, worked problems, computational work where appropriate, an application or research connection, and independent assessment. The expected progression is:
+1. Математичні основи теорії ймовірностей (1–4).
+2. Дискретні випадкові процеси (5–10).
+3. Неперервні випадкові процеси (11–15).
+4. Складні стохастичні системи (16–19).
+5. Передові напрями стохастичної науки (20–22).
+6. Обчислювальні методи та міждисциплінарні дослідження (23–24).
 
-**formal foundations → stochastic models → analysis → computation → interdisciplinary interpretation → carefully delimited research questions.**
+## Навчальний стандарт
 
-## Research boundary
+Кожен модуль поєднує концептуальне пояснення, строгі математичні означення й доведення, розв'язані задачі, обчислювальну роботу (де це доречно), приклад застосування та самостійну перевірку знань.
 
-The course distinguishes:
-- a probability model from the physical or conceptual system being modelled;
-- a state from a trajectory and from the history available to an observer;
-- transition probability from transition admissibility;
-- stochastic variability from epistemic uncertainty;
-- mathematical equivalence from cross-domain analogy.
+**Фундаментальні основи → стохастичні моделі → математичний аналіз → обчислення → міждисциплінарна інтерпретація → чітко окреслені дослідницькі питання.**
 
-The guiding methodological principle is **DO NOT COLLAPSE — CONTEXTUALIZE**.
+## Методологічна межа
+
+Курс розрізняє:
+- імовірнісну модель і фізичну або концептуальну систему, яку вона описує;
+- стан, траєкторію та доступну спостерігачеві історію;
+- імовірність переходу та допустимість переходу;
+- стохастичну мінливість та епістемічну невизначеність;
+- математичну еквівалентність і міждисциплінарну аналогію.
+
+Керівний методологічний принцип: **DO NOT COLLAPSE — CONTEXTUALIZE**.

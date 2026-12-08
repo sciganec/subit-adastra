@@ -1,245 +1,240 @@
-# Approved Syllabus v1.0
+# Затверджена програма курсу v1.0
 
-**Course:** Stochastic Systems: Processes, Dynamics, and Complex Systems  
-**Українською:** Стохастичні системи: процеси, динаміка та складні системи  
-**Modules:** 24  
-**Parts:** 6
+**Курс:** Стохастичні системи: процеси, динаміка та складні системи  
+**Англомовна назва:** Stochastic Systems: Processes, Dynamics, and Complex Systems  
+**Модулів:** 24  
+**Частин:** 6  
+**Основна мова:** українська
 
-This syllabus is the approved module-level curriculum. Topics listed under a module define its intended scope; instructors may adjust depth and examples without silently changing the course's learning outcomes.
-
----
-
-# PART I. FOUNDATIONS OF PROBABILITY
-## Mathematical foundations of probability
-
-### 1. Randomness, uncertainty, and mathematical modelling
-- Determinism, randomness, and uncertainty: conceptual distinctions.
-- Aleatory variability and epistemic uncertainty.
-- Mathematical models, assumptions, observables, and latent variables.
-- Brief historical development of probability and stochastic modelling.
-- When a probabilistic model is appropriate—and when it is not.
-
-### 2. Probability spaces and measure theory
-- Sample spaces and events.
-- Sigma-algebras and measurable spaces.
-- Probability measures and Kolmogorov's axioms.
-- Measurable functions and random variables.
-- Probability distributions as pushforward measures.
-- A first view of Lebesgue integration and expectation.
-
-### 3. Distributions and numerical characteristics of random variables
-- Discrete, continuous, and mixed distributions.
-- Cumulative distribution and probability mass/density functions.
-- Expectation, variance, moments, covariance, and correlation.
-- Joint, marginal, and conditional distributions.
-- Characteristic and moment-generating functions.
-- Transformations and functions of random variables.
-
-### 4. Conditional probability, independence, and convergence
-- Conditional probability and conditional expectation.
-- Independence of events, random variables, and sigma-algebras.
-- Almost-sure, in-probability, in-​distribution, and Lp convergence.
-- Laws of large numbers.
-- Central limit theorem and its interpretation.
-- The role of convergence in stochastic modelling.
+Цей документ визначає затверджений зміст програми на рівні модулів. Перелік тем задає предметні межі кожного модуля; викладач може змінювати глибину розгляду та приклади, не змінюючи непомітно результати навчання.
 
 ---
 
-# PART II. DISCRETE STOCHASTIC PROCESSES
-## Discrete-time processes and event-counting models
+# ЧАСТИНА I. МАТЕМАТИЧНІ ОСНОВИ ТЕОРІЇ ЙМОВІРНОСТЕЙ
 
-### 5. Introduction to stochastic processes
-- Definition of a stochastic process.
-- Index sets and state spaces.
-- Finite-dimensional distributions and consistency.
-- Sample paths and path properties.
-- Mean, covariance, stationarity, and ergodicity.
-- Dependence structures and process classification.
+### 1. Випадковість, невизначеність і математичне моделювання
+- Детермінізм, випадковість і невизначеність: концептуальні відмінності.
+- Алеаторна мінливість та епістемічна невизначеність.
+- Математичні моделі, припущення, спостережувані та приховані змінні.
+- Коротка історія розвитку теорії ймовірностей і стохастичного моделювання.
+- Коли ймовірнісна модель доречна, а коли — ні.
 
-### 6. Random walks and discrete stochastic dynamics
-- Simple symmetric and asymmetric random walks.
-- Multidimensional random walks.
-- Hitting times, return times, and first-passage problems.
-- Absorbing and reflecting boundaries.
-- Recurrence, transience, and scaling behaviour.
-- Applications in diffusion, networks, and population models.
+### 2. Ймовірнісні простори та теорія міри
+- Простір елементарних подій і події.
+- σ-алгебри та вимірні простори.
+- Ймовірнісні міри й аксіоми Колмогорова.
+- Вимірні функції та випадкові величини.
+- Розподіли ймовірностей як образи (pushforward measures) мір.
+- Вступ до інтеграла Лебега та математичного сподівання.
 
-### 7. Markov chains
-- The Markov property and transition probabilities.
-- Transition matrices and Chapman–Kolmogorov equations.
-- Finite and countable state spaces.
-- Communication classes, irreducibility, and periodicity.
-- Transient, recurrent, and absorbing states.
-- Classification and long-run behaviour.
+### 3. Розподіли та числові характеристики випадкових величин
+- Дискретні, неперервні та змішані розподіли.
+- Функція розподілу, функція ймовірностей і щільність.
+- Математичне сподівання, дисперсія, моменти, коваріація та кореляція.
+- Спільні, маргінальні та умовні розподіли.
+- Характеристичні функції та твірні функції моментів.
+- Перетворення та функції випадкових величин.
 
-### 8. Stationary distributions and ergodic theory
-- Invariant and stationary distributions.
-- Existence and uniqueness conditions.
-- Detailed balance and reversibility.
-- Ergodic theorems for Markov chains.
-- Convergence to equilibrium and mixing.
-- Time averages, ensemble averages, and their interpretation.
-
-### 9. Poisson and renewal processes
-- The Poisson process and its defining properties.
-- Interarrival times and exponential waiting times.
-- Independent and stationary increments.
-- Non-homogeneous and compound Poisson processes.
-- Renewal processes and renewal equations.
-- Introductory queueing and reliability applications.
-
-### 10. Martingales and stopping times
-- Filtrations and adapted processes.
-- Martingales, submartingales, and supermartingales.
-- Stopping times and stopped processes.
-- Optional stopping: conditions and limitations.
-- Doob inequalities and convergence ideas.
-- Martingales as a bridge to continuous-time stochastic analysis.
+### 4. Умовна ймовірність, незалежність і збіжність
+- Умовна ймовірність та умовне математичне сподівання.
+- Незалежність подій, випадкових величин і σ-алгебр.
+- Майже певна збіжність, збіжність за ймовірністю, за розподілом і в Lp.
+- Закони великих чисел.
+- Центральна гранична теорема та її інтерпретація.
+- Роль збіжності у стохастичному моделюванні.
 
 ---
 
-# PART III. CONTINUOUS STOCHASTIC PROCESSES
-## Brownian motion, stochastic calculus, and diffusion
+# ЧАСТИНА II. ДИСКРЕТНІ ВИПАДКОВІ ПРОЦЕСИ
 
-### 11. Brownian motion and the Wiener process
-- Historical motivation and formal definition.
-- Independent and stationary increments.
-- Gaussian finite-dimensional distributions.
-- Continuity and nowhere-differentiable sample paths.
-- Quadratic variation and scaling.
-- Wiener measure and multidimensional Brownian motion.
+### 5. Вступ до теорії випадкових процесів
+- Означення випадкового процесу.
+- Множини індексів і простори станів.
+- Скінченновимірні розподіли та умови узгодженості.
+- Реалізації процесу й властивості траєкторій.
+- Середнє, коваріація, стаціонарність та ергодичність.
+- Структури залежностей і класифікація процесів.
 
-### 12. Stochastic integration
-- Why ordinary Riemann–Stieltjes integration is insufficient.
-- Adapted integrands and the Itô integral.
-- Construction by simple processes.
-- Itô isometry and basic properties.
-- Quadratic variation and integrability conditions.
-- Localization and extensions of the integral.
+### 6. Випадкові блукання та дискретна динаміка
+- Прості симетричні й асиметричні випадкові блукання.
+- Багатовимірні випадкові блукання.
+- Часи досягнення, повернення та першого проходження.
+- Поглинальні й відбивальні межі.
+- Повернення, неповернення та масштабна поведінка.
+- Застосування до дифузії, мереж і популяційних моделей.
 
-### 13. Stochastic differential calculus
-- Itô's formula and the stochastic chain rule.
-- Product and integration-by-parts formulae.
-- Itô processes and stochastic exponentials.
-- Change of measure and the Girsanov theorem.
-- Itô versus Stratonovich interpretations.
-- Modelling consequences of the chosen interpretation.
+### 7. Марковські ланцюги
+- Марковська властивість та ймовірності переходів.
+- Матриці переходів і рівняння Чепмена—Колмогорова.
+- Скінченні та зліченні простори станів.
+- Класи сполучення, незвідність і періодичність.
+- Перехідні, поворотні та поглинальні стани.
+- Класифікація станів і довгострокова поведінка.
 
-### 14. Stochastic differential equations (SDEs)
-- Basic forms and interpretation of SDEs.
-- Strong and weak solutions.
-- Existence and uniqueness conditions.
-- Lipschitz and growth assumptions.
-- Local and global solutions, explosion, and stability.
-- Euler–Maruyama and introductory numerical schemes.
+### 8. Стаціонарні розподіли та ергодична теорія
+- Інваріантні та стаціонарні розподіли.
+- Умови існування й єдиності.
+- Детальний баланс і оборотність.
+- Ергодичні теореми для марковських ланцюгів.
+- Збіжність до рівноваги та змішування.
+- Часові середні, ансамблеві середні та їх інтерпретація.
 
-### 15. Generators, semigroups, and Fokker–Planck equations
-- Markov semigroups and infinitesimal generators.
-- Backward and forward Kolmogorov equations.
-- Fokker–Planck (forward Kolmogorov) equation.
-- Connections between diffusion processes and PDEs.
-- Feynman–Kac formula.
-- Boundary conditions, invariant measures, and long-time behaviour.
+### 9. Процеси Пуассона та відновлення
+- Процес Пуассона та його визначальні властивості.
+- Часи між подіями й експоненційний розподіл очікування.
+- Незалежні та стаціонарні прирости.
+- Неоднорідні й складені процеси Пуассона.
+- Процеси відновлення та рівняння відновлення.
+- Вступ до теорії черг і моделей надійності.
 
----
-
-# PART IV. ADVANCED STOCHASTIC SYSTEMS
-## Memory, spatial dependence, interaction, and control
-
-### 16. Non-Markovian processes and systems with memory
-- Failure of the Markov property and its diagnosis.
-- Semi-Markov processes and hidden Markov models.
-- Memory kernels and history-dependent dynamics.
-- Fractional Brownian motion.
-- Anomalous diffusion and long-range dependence.
-- State augmentation and the limits of Markov representations.
-
-### 17. Random fields and spatiotemporal processes
-- Random fields and index sets in space and time.
-- Spatial covariance and correlation structures.
-- Gaussian random fields.
-- Spatiotemporal stochastic models.
-- Introduction to stochastic partial differential equations (SPDEs).
-- Noise, regularity, and interpretation of solutions.
-
-### 18. Interacting particles and collective dynamics
-- Interacting particle systems.
-- Birth–death processes and population models.
-- Mean-field limits and propagation of chaos (introductory level).
-- Collective fluctuations and emergent behaviour.
-- Phase transitions and critical phenomena in stochastic models.
-- Applications in biology, statistical physics, and networks.
-
-### 19. Stochastic control and filtering
-- Controlled stochastic processes and objective functionals.
-- Dynamic programming and Hamilton–Jacobi–Bellman equations.
-- Optimal stopping and control constraints.
-- Bayesian filtering and hidden-state estimation.
-- Kalman filtering and particle filtering.
-- Applications in robotics, finance, neuroscience, and adaptive systems.
+### 10. Мартингали та моменти зупинки
+- Фільтрації та адаптовані процеси.
+- Мартингали, субмартингали й супермартингали.
+- Моменти зупинки та зупинені процеси.
+- Теорема про необмежене зупинення: умови й обмеження.
+- Нерівності Дуба та ідеї збіжності.
+- Мартингали як міст до неперервного стохастичного аналізу.
 
 ---
 
-# PART V. FRONTIERS OF STOCHASTIC SCIENCE
-## Contemporary analytical and interdisciplinary directions
+# ЧАСТИНА III. НЕПЕРЕРВНІ ВИПАДКОВІ ПРОЦЕСИ
 
-### 20. Rough paths and modern stochastic analysis
-- Irregular paths and the limitations of classical differential equations.
-- Rough path theory: motivation and core objects.
-- Rough differential equations.
-- Relation to stochastic integration.
-- Regularity structures and related developments (overview).
-- Applications and current research questions.
+### 11. Броунівський рух і вінерівський процес
+- Історична мотивація та формальне означення.
+- Незалежні та стаціонарні прирости.
+- Скінченновимірні гауссові розподіли.
+- Неперервність і ніде не диференційовні траєкторії.
+- Квадратична варіація та масштабування.
+- Вінерівська міра та багатовимірний броунівський рух.
 
-### 21. Stochastic thermodynamics and nonequilibrium systems
-- Stochastic trajectories in nonequilibrium physics.
-- Entropy production and dissipation.
-- Fluctuation relations and fluctuation theorems.
-- Irreversibility and time-reversal asymmetry.
-- Molecular machines and biological systems.
-- Scope and limits of thermodynamic interpretations.
+### 12. Стохастичне інтегрування
+- Чому звичайного інтеграла Рімана—Стілтьєса недостатньо.
+- Адаптовані підінтегральні процеси та інтеграл Іто.
+- Побудова через прості процеси.
+- Ізометрія Іто та основні властивості.
+- Квадратична варіація й умови інтегровності.
+- Локалізація та узагальнення інтеграла.
 
-### 22. Stochastic methods in artificial intelligence
-- Stochastic optimization and stochastic gradient methods.
-- Noise in learning dynamics.
-- Diffusion and score-based generative models.
-- Forward and reverse stochastic differential equations.
-- Probabilistic modelling, sampling, and uncertainty.
-- Evaluation, limitations, and reproducibility of stochastic AI systems.
+### 13. Стохастичне диференціальне числення
+- Формула Іто та стохастичне правило ланцюга.
+- Формули добутку й інтегрування частинами.
+- Процеси Іто та стохастичні експоненти.
+- Заміна міри й теорема Гірсанова.
+- Інтерпретації Іто та Стратоновича.
+- Модельні наслідки вибору інтерпретації.
 
----
+### 14. Стохастичні диференціальні рівняння (SDE)
+- Основні форми й інтерпретація стохастичних диференціальних рівнянь.
+- Сильні та слабкі розв'язки.
+- Умови існування й єдиності.
+- Умови Ліпшиця та умови зростання.
+- Локальні й глобальні розв'язки, вибух і стійкість.
+- Метод Ейлера—Марuyами та вступ до чисельних схем.
 
-# PART VI. COMPUTATIONAL AND INTERDISCIPLINARY RESEARCH
-## Simulation, validation, and research synthesis
-
-### 23. Numerical simulation and computational stochastic methods
-- Pseudorandom number generation and reproducibility.
-- Sampling from standard and constructed distributions.
-- Simulation of discrete-time and continuous-time processes.
-- Monte Carlo methods and variance reduction.
-- Numerical SDE methods and discretization error.
-- Parameter estimation, model checking, and sensitivity analysis.
-- Convergence diagnostics and reporting computational uncertainty.
-
-### 24. Stochastic systems in the SUBIT-ADASTRA research architecture
-- **MICRO — Cellular:** stochastic gene expression, reaction networks, molecular and cellular dynamics.
-- **MESO — Consciousness:** neural stochastic processes, spike trains, cognitive inference, and uncertainty.
-- **MACRO — Cosmos:** stochastic fields, fluctuations, statistical physics, and probabilistic cosmological modelling.
-- **META — Harmony / Algorithm / SUBIT:** formal comparison of state spaces, transition rules, trajectories, histories, and invariants.
-- **SUBIT-STOCHASTIC research questions:** probability kernels, state descriptions, transition admissibility, memory, trajectory, and provenance as distinct formal notions.
-- Design of a bounded interdisciplinary capstone project, including assumptions, methods, evidence, limitations, and reproducibility.
+### 15. Генератори, напівгрупи та рівняння Фоккера—Планка
+- Напівгрупи Маркова та нескінченно малі генератори.
+- Прямі й обернені рівняння Колмогорова.
+- Рівняння Фоккера—Планка (пряме рівняння Колмогорова).
+- Зв'язок дифузійних процесів із рівняннями в частинних похідних.
+- Формула Фейнмана—Каца.
+- Граничні умови, інваріантні міри та довгострокова поведінка.
 
 ---
 
-## Course-wide practical requirements
+# ЧАСТИНА IV. СКЛАДНІ СТОХАСТИЧНІ СИСТЕМИ
 
-Across the 24 modules, students should progressively produce:
-1. mathematical problem solutions;
-2. small, reproducible simulations;
-3. comparisons between analytical and numerical results;
-4. critical notes on model assumptions and limitations;
-5. one final research project with an explicit model and a bounded claim.
+### 16. Немарковські процеси та системи з пам'яттю
+- Порушення марковської властивості та його діагностика.
+- Напівмарковські процеси й приховані марковські моделі.
+- Ядра пам'яті та динаміка, залежна від історії.
+- Дробовий броунівський рух.
+- Аномальна дифузія та далекодійні залежності.
+- Розширення простору станів і межі марковських представлень.
 
-## Syllabus integrity
+### 17. Випадкові поля та просторово-часові процеси
+- Випадкові поля та множини індексів у просторі й часі.
+- Просторова коваріація та кореляційні структури.
+- Гауссові випадкові поля.
+- Просторово-часові стохастичні моделі.
+- Вступ до стохастичних рівнянь у частинних похідних (SPDE).
+- Шум, регулярність та інтерпретація розв'язків.
 
-This syllabus preserves the distinction between the established mathematical discipline of stochastic processes and the exploratory research programme of SUBIT-ADASTRA. The latter supplies application contexts and research questions; it does not redefine standard mathematical objects.
+### 18. Взаємодіючі частинки та колективна динаміка
+- Системи взаємодіючих частинок.
+- Процеси народження та загибелі й популяційні моделі.
+- Граничні переходи середнього поля та поширення хаосу (вступний рівень).
+- Колективні флуктуації та емерджентна поведінка.
+- Фазові переходи й критичні явища у стохастичних моделях.
+- Застосування в біології, статистичній фізиці та мережах.
+
+### 19. Стохастичне керування та фільтрація
+- Керовані стохастичні процеси та цільові функціонали.
+- Динамічне програмування та рівняння Гамільтона—Якобі—Беллмана.
+- Оптимальна зупинка та обмеження керування.
+- Байєсівська фільтрація й оцінювання прихованого стану.
+- Фільтри Калмана та частинкові фільтри.
+- Застосування в робототехніці, фінансах, нейронауці й адаптивних системах.
+
+---
+
+# ЧАСТИНА V. ПЕРЕДОВІ НАПРЯМИ СТОХАСТИЧНОЇ НАУКИ
+
+### 20. Теорія rough paths і сучасний стохастичний аналіз
+- Нерегулярні траєкторії та обмеження класичних диференціальних рівнянь.
+- Мотивація й основні об'єкти теорії rough paths.
+- Диференціальні рівняння з rough paths.
+- Зв'язок зі стохастичним інтегруванням.
+- Структури регулярності та споріднені розробки (огляд).
+- Застосування й сучасні дослідницькі питання.
+
+### 21. Стохастична термодинаміка та нерівноважні системи
+- Стохастичні траєкторії в нерівноважній фізиці.
+- Виробництво ентропії та дисипація.
+- Співвідношення флуктуацій і теореми флуктуацій.
+- Незворотність і асиметрія щодо обернення часу.
+- Молекулярні машини та біологічні системи.
+- Межі й обмеження термодинамічних інтерпретацій.
+
+### 22. Стохастичні методи штучного інтелекту
+- Стохастична оптимізація та стохастичні градієнтні методи.
+- Шум у динаміці навчання.
+- Дифузійні та score-based генеративні моделі.
+- Прямі й обернені стохастичні диференціальні рівняння.
+- Імовірнісне моделювання, вибірка та невизначеність.
+- Оцінювання, обмеження й відтворюваність стохастичних систем ШІ.
+
+---
+
+# ЧАСТИНА VI. ОБЧИСЛЮВАЛЬНІ МЕТОДИ ТА МІЖДИСЦИПЛІНАРНІ ДОСЛІДЖЕННЯ
+
+### 23. Чисельне моделювання та обчислювальна стохастика
+- Псевдовипадкові генератори та відтворюваність.
+- Генерування вибірок зі стандартних і побудованих розподілів.
+- Моделювання дискретних і неперервних процесів.
+- Методи Монте-Карло та зменшення дисперсії.
+- Чисельні методи для стохастичних диференціальних рівнянь і похибка дискретизації.
+- Оцінювання параметрів, перевірка моделей і аналіз чутливості.
+- Діагностика збіжності та подання обчислювальної невизначеності.
+
+### 24. Стохастичні системи в дослідницькій архітектурі SUBIT-ADASTRA
+- **MICRO — Cellular:** стохастична експресія генів, реакційні мережі, молекулярна й клітинна динаміка.
+- **MESO — Consciousness:** нейронні стохастичні процеси, спайкові послідовності, когнітивний висновок і невизначеність.
+- **MACRO — Cosmos:** стохастичні поля, флуктуації, статистична фізика та ймовірнісне космологічне моделювання.
+- **META — Harmony / Algorithm / SUBIT:** формальне зіставлення просторів станів, правил переходу, траєкторій, історій та інваріантів.
+- **Дослідницькі питання SUBIT-STOCHASTIC:** ядра ймовірностей, описи станів, допустимість переходів, пам'ять, траєкторія та походження даних як окремі формальні поняття.
+- Розроблення обмеженого міждисциплінарного підсумкового проєкту з визначеними припущеннями, методами, доказами, обмеженнями та вимогами відтворюваності.
+
+---
+
+## Загальні практичні вимоги курсу
+
+Упродовж 24 модулів слухачі мають поступово підготувати:
+1. розв'язки математичних задач;
+2. невеликі відтворювані симуляції;
+3. порівняння аналітичних і чисельних результатів;
+4. критичні примітки щодо припущень та обмежень моделей;
+5. один підсумковий дослідницький проєкт із чітко визначеною моделлю та обмеженим висновком.
+
+## Цілісність програми
+
+Програма зберігає розмежування між усталеною математичною дисципліною теорії випадкових процесів і дослідницькою програмою SUBIT-ADASTRA. Остання надає контексти застосування та дослідницькі питання, але не перевизначає стандартні математичні об'єкти.

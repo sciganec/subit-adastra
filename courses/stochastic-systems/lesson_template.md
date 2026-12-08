@@ -1,104 +1,104 @@
-# Standard Lesson Template
+# Шаблон навчального заняття
 
-> Use this template for every lesson in **Stochastic Systems: Processes, Dynamics, and Complex Systems**. Remove instructional prompts only after the corresponding content has been completed.
+> Використовувати для кожного заняття курсу «Стохастичні системи: процеси, динаміка та складні системи». Основний текст, пояснення та інструкції укладаються українською мовою.
 
-## Lesson metadata
+## Паспорт заняття
 
-- **Part / Module:**
-- **Title:**
-- **Version / date:**
-- **Prerequisites:**
-- **Estimated study time:**
-- **Keywords:**
+- **Частина / модуль:**
+- **Назва:**
+- **Версія / дата:**
+- **Необхідні попередні знання:**
+- **Орієнтовний час опрацювання:**
+- **Ключові поняття:**
 
-## 1. Learning objectives
+## 1. Результати навчання
 
-By the end of this lesson, the learner should be able to:
+Після опрацювання заняття слухач має вміти:
 - 
 - 
 - 
 
-## 2. Motivating question
+## 2. Мотиваційне питання
 
-State the central question and explain why it matters.
+Сформулювати центральне питання заняття та пояснити його значення.
 
-## 3. Conceptual introduction
+## 3. Концептуальний вступ
 
-Introduce the phenomenon and build intuition. Clearly distinguish the phenomenon, the mathematical abstraction, and the assumptions used to connect them.
+Пояснити явище й сформувати інтуїцію. Чітко розрізняти саме явище, математичну абстракцію та припущення, що пов'язують їх.
 
-## 4. Formal mathematical development
+## 4. Строгий математичний виклад
 
-### Definitions
-State all objects and notation precisely.
+### Означення
+Точно визначити всі математичні об'єкти та позначення.
 
-### Assumptions
-List assumptions and explain their role.
+### Припущення
+Перелічити припущення та пояснити їхню роль.
 
-### Propositions and theorems
-Give exact statements, conditions, and proofs or proof sketches. Mark omitted proofs and provide references.
+### Твердження й теореми
+Подати точні формулювання, умови та доведення або ескізи доведень. Пропущені доведення позначати й супроводжувати посиланнями на джерела.
 
-### Interpretation
-Explain what the formal result does—and does not—establish.
+### Інтерпретація
+Пояснити, що саме встановлює математичний результат, а чого він не доводить.
 
-## 5. Worked examples
+## 5. Розв'язані приклади
 
-Provide step-by-step examples, including at least one example that illustrates a limitation, boundary case, or common misconception.
+Надати покрокові приклади, зокрема хоча б один приклад, що демонструє обмеження, граничний випадок або типову помилку.
 
-## 6. Exercises
+## 6. Задачі
 
-- **Foundational:** definitions and direct applications.
-- **Analytical:** derivations and proofs.
-- **Applied:** modelling and interpretation.
-- **Advanced (optional):** extensions or open-ended questions.
+- **Базові:** означення та безпосереднє застосування.
+- **Аналітичні:** виведення формул і доведення.
+- **Прикладні:** моделювання та інтерпретація.
+- **Поглиблені (за бажанням):** узагальнення або відкриті питання.
 
-Include solutions or solution sketches in instructor materials where appropriate.
+За потреби розв'язки або ескізи розв'язків включати до матеріалів викладача.
 
-## 7. Computational laboratory
+## 7. Обчислювальна лабораторна робота
 
-If applicable, specify:
-- objective and research question;
-- model and parameterization;
-- algorithm and numerical method;
-- code and dependencies;
-- random seed / generator details;
-- expected outputs and diagnostic plots;
-- validation, convergence, and error checks;
-- limitations and reproducibility instructions.
+Якщо лабораторна робота доречна, визначити:
+- мету та дослідницьке питання;
+- модель і параметризацію;
+- алгоритм і чисельний метод;
+- код та залежності;
+- початкове зерно / параметри генератора випадкових чисел;
+- очікувані результати й діагностичні графіки;
+- перевірку, збіжність і похибки;
+- обмеження та інструкції для відтворення.
 
-If a computational lab is not appropriate, explain why and provide an alternative analytical activity.
+Якщо обчислювальна лабораторна недоречна, пояснити причину й запропонувати аналітичну альтернативу.
 
-## 8. Application or interdisciplinary case study
+## 8. Приклад застосування або міждисциплінарний кейс
 
-Identify the domain, observable quantities, model assumptions, and evidence. If connecting to SUBIT-ADASTRA, identify the relevant level (MICRO, MESO, MACRO, META) and preserve domain-specific meaning.
+Визначити предметну галузь, спостережувані величини, припущення моделі та доказову базу. Якщо використовується контекст SUBIT-ADASTRA, вказати відповідний рівень (MICRO, MESO, MACRO, META) і зберігати його предметну специфіку.
 
-## 9. Limitations and common errors
+## 9. Обмеження й типові помилки
 
-Explicitly address:
-- assumptions that are easy to overlook;
-- conditions under which a theorem or method fails;
-- possible confusion between model and reality;
-- uncertainty and interpretation issues.
+Явно розглянути:
+- припущення, які легко не помітити;
+- умови, за яких теорема або метод не працює;
+- можливе змішування моделі з реальністю;
+- проблеми невизначеності та інтерпретації.
 
-## 10. Summary
+## 10. Підсумок
 
-Summarize the main concepts, results, and connections without introducing unsupported claims.
+Стисло підсумувати основні поняття, результати та зв'язки, не додаючи необґрунтованих тверджень.
 
-## 11. Review questions
+## 11. Контрольні питання
 
-Provide concise questions that test conceptual understanding and mathematical precision.
+Підготувати питання для перевірки концептуального розуміння та математичної точності.
 
-## 12. Independent work
+## 12. Самостійна робота
 
-Specify exercises, a short investigation, or a computational extension with expected deliverables and evaluation criteria.
+Визначити задачі, коротке дослідження або обчислювальне продовження, очікувані результати та критерії оцінювання.
 
-## 13. Further reading
+## 13. Рекомендована література
 
-List primary sources, textbook sections, surveys, and relevant papers. Distinguish foundational references from optional advanced reading.
+Навести першоджерела, розділи підручників, оглядові праці та відповідні статті. Відокремити обов'язкові джерела від додаткових поглиблених матеріалів. Назви публікацій залишати мовою оригіналу.
 
-## 14. Research note (optional)
+## 14. Дослідницька примітка (необов'язково)
 
-- Open question:
-- Hypothesis:
-- Required evidence:
-- Potential falsification or failure condition:
-- Relation to other modules:
+- Відкрите питання:
+- Гіпотеза:
+- Необхідні докази:
+- Можлива умова спростування:
+- Зв'язок з іншими модулями:
