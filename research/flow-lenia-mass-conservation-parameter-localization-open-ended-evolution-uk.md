@@ -484,23 +484,23 @@ Flow-Lenia важлива як один із компонентів цієї п�
 
 31. Soros, L. B., & Stanley, K. O. (2014). Identifying necessary conditions for open-ended evolution through the artificial life world of Chromaria. In *Proceedings of Artificial Life 14* (pp. 793–800). MIT Press.
 
-33. Ulrich, K. T. (2026). Digital Darwinism: steering the evolution of artificial life in socio-technical systems. *AI and Ethics*, 6, Article 268. https://doi.org/10.1007/s43681-026-01057-8
+32. Ulrich, K. T. (2026). Digital Darwinism: steering the evolution of artificial life in socio-technical systems. *AI and Ethics*, 6, Article 268. https://doi.org/10.1007/s43681-026-01057-8
 
-34. Vanchurin, V., et al. (2022). Toward a Theory of Evolution as Multilevel Learning. *Proceedings of the National Academy of Sciences*, 119(6), e2120037119. https://doi.org/10.1073/pnas.2120037119
+33. Vanchurin, V., et al. (2022). Toward a Theory of Evolution as Multilevel Learning. *Proceedings of the National Academy of Sciences*, 119(6), e2120037119. https://doi.org/10.1073/pnas.2120037119
 
-35. Bedau, M. A., Snyder, E., & Packard, N. H. (1998). A classification of long-term evolutionary dynamics. In *Artificial Life VI* (pp. 228–237). MIT Press.
+34. Bedau, M. A., Snyder, E., & Packard, N. H. (1998). A classification of long-term evolutionary dynamics. In *Artificial Life VI* (pp. 228–237). MIT Press.
 
-36. Lehman, J., Clune, J., Misevic, D., et al. (2020). The surprising creativity of digital evolution: A collection of anecdotes from the evolutionary computation and artificial life research communities. *Artificial Life*, 26(2), 274–306.
+35. Lehman, J., Clune, J., Misevic, D., et al. (2020). The surprising creativity of digital evolution: A collection of anecdotes from the evolutionary computation and artificial life research communities. *Artificial Life*, 26(2), 274–306.
 
-39. Evochora Project. (2026). *Evochora: Simulation Platform for Digital Evolution Research*. Source code, scientific overview, reproducible experiments and data. https://evochora.org/ ; https://github.com/evochora/evochora
+36. Evochora Project. (2026). *Evochora: Simulation Platform for Digital Evolution Research*. Source code, scientific overview, reproducible experiments and data. https://evochora.org/ ; https://github.com/evochora/evochora
 
-40. DISHTINY Project. (2026). *DISHTINY: A Platform for Studying Open-Ended Evolutionary Transitions in Individuality*. Source code and documentation. https://github.com/mmore500/dishtiny
+37. DISHTINY Project. (2026). *DISHTINY: A Platform for Studying Open-Ended Evolutionary Transitions in Individuality*. Source code and documentation. https://github.com/mmore500/dishtiny
 
-41. Sudhakaran, S., Jyothir, S. V., Schölkopf, B., & Risi, S. (2025). Automating the Search for Artificial Life With Foundation Models. *Artificial Life*, 31(3), 351–373. https://doi.org/10.1162/artl_a_00509
+38. Sudhakaran, S., Jyothir, S. V., Schölkopf, B., & Risi, S. (2025). Automating the Search for Artificial Life With Foundation Models. *Artificial Life*, 31(3), 351–373. https://doi.org/10.1162/artl_a_00509
 
-42. Kumar, A. (2025). *Automating the Search for Artificial Life with Foundation Models*. Master's thesis, Massachusetts Institute of Technology. https://hdl.handle.net/1721.1/163679
+39. Kumar, A. (2025). *Automating the Search for Artificial Life with Foundation Models*. Master's thesis, Massachusetts Institute of Technology. https://hdl.handle.net/1721.1/163679
 
-43. Rajesh, K. (2026). Evolutionary Neuro-Fluid Morphogenesis: A Differentiable Agent-Based Framework for Open-Ended Behavioral Adaptation in Mass-Conserving Cellular Automata. arXiv:2612.09488. https://arxiv.org/abs/2612.09488
+40. Rajesh, K. (2026). Evolutionary Neuro-Fluid Morphogenesis: A Differentiable Agent-Based Framework for Open-Ended Behavioral Adaptation in Mass-Conserving Cellular Automata. arXiv:2612.09488. https://arxiv.org/abs/2612.09488
 
 ---
 
