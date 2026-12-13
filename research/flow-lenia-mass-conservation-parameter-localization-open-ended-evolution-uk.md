@@ -106,7 +106,13 @@ Flow-Lenia є масозберігальним розширенням Lenia. Ї�
 
 Водночас Flow-Lenia не змінює топологію базової решітки та не має вбудованого універсального механізму спадкового відтворення. Масозбереження й параметрична локалізація є важливими умовами, але самі по собі не гарантують OEE.
 
-### 4.5. Quality-Diversity, IMGEP та семантичне дослідження Lenia
+### 4.5. Нейро-флюїдна морфогенеза: адаптивна поведінка на основі Flow-Lenia
+
+У грудні 2026 року з'явився препринт Karthik Rajesh про Evolutionary Neuro-Fluid Morphogenesis (ENFM), який поєднує масозберігальну динаміку Flow-Lenia з розподіленими сенсомоторними нейронними контролерами. Кожна клітина несе невелику мережу, що аналізує локальні градієнти та змінює параметри росту. Автор повідомляє про експерименти з рухом до ресурсів, фуражуванням, поділом масових кластерів і багатосуб'єктною екологією з просторово неоднорідними нейронними вагами.
+
+Цей підхід важливий як спроба поєднати три компоненти, які в попередніх моделях часто були розділені: збереження матерії, локальне сенсорне сприйняття та адаптивний контролер. Проте робота є новим препринтом, а частина результатів спирається на зовнішню Evolution Strategy. Тому необхідно відрізняти адаптивну поведінку, оптимізовану зовнішнім пошуком, від ендогенної еволюції контролерів у популяції. Сам факт появи псевдоподій або фуражувальної поведінки ще не доводить відкритої еволюції; потрібні незалежні підтвердження спадковості, відбору, стійкості ліній і кумулятивної функціональної новизни.
+
+### 4.6. Quality-Diversity, IMGEP та семантичне дослідження Lenia
 
 Нові роботи використовують Lenia та Flow-Lenia не лише як субстрати для спостереження, а й як об'єкти систематичного пошуку. Leniabreeder застосовує Quality-Diversity-алгоритми MAP-Elites і AURORA для відкриття широкого спектра поведінкових типів. IMGEP переносить пошук на рівень екосистемних режимів і метрик усієї симуляції. Expedition & Expansion поєднує локальне розширення новизни з експедиціями, для яких візуально-мовна модель формує семантичні цілі.
 
@@ -256,7 +262,7 @@ Flow-Lenia також належить до цього класу, хоча її
 
 Quality-Diversity, зокрема MAP-Elites і AURORA, шукає різноманітні рішення в просторі поведінкових характеристик. Novelty Search спрямований на відкриття поведінок, що відрізняються від уже знайдених. IMGEP організує дослідження через внутрішньо мотивовані цілі й систематичне вивчення простору експериментів.
 
-Automated Search for Artificial Life (ASAL), розроблений у дослідженнях 2024–2025 років, використовує foundation models і візуально-мовні моделі для пошуку конфігурацій симуляцій, які породжують цільові феномени, часову новизну або різноманітні форми штучного життя. Показано застосування до Boids, Particle Life, Game of Life, Lenia та Neural Cellular Automata. Це суттєво змінює методологію: модель може допомогти не лише оптимізувати відому систему, а й знаходити нові конфігурації правил, що породжують цікаву динаміку.
+Automated Search for Artificial Life (ASAL), представлений у дослідженнях 2024–2025 років, використовує foundation models і візуально-мовні моделі для пошуку конфігурацій симуляцій, які породжують цільові феномени, часову новизну або різноманітні форми штучного життя. Показано застосування до Boids, Particle Life, Game of Life, Lenia та Neural Cellular Automata. Це суттєво змінює методологію: модель може допомогти не лише оптимізувати відому систему, а й знаходити нові конфігурації правил, що породжують цікаву динаміку.
 
 Expedition & Expansion використовує семантичні описи гіпотетичних патернів, сформовані візуально-мовною моделлю, щоб спрямовувати пошук до віддалених областей простору поведінок. CARL — Artificial Experimentalist — застосовує автотелічне навчання з підкріпленням для відкриття й керування самоорганізованими явищами.
 
@@ -488,15 +494,15 @@ Flow-Lenia важлива як один із компонентів цієї п�
 
 36. Lehman, J., Clune, J., Misevic, D., et al. (2020). The surprising creativity of digital evolution: A collection of anecdotes from the evolutionary computation and artificial life research communities. *Artificial Life*, 26(2), 274–306.
 
-37. Stepney, S. (2025). Towards origins of virtual artificial life: an overview. *Philosophical Transactions of the Royal Society B*, 380(1936), 20240298. https://doi.org/10.1098/rstb.2024.0298
-
-38. Jain, S., Reimers, F. S., & Nichele, S. (2026). Self-Replicating Neural Cellular Automata: Quantifying Emergent Phenotypic and Genotypic Diversity in an Open-Ended Substrate. *Journal of Imaging*, 12(10), 496. https://doi.org/10.3390/jimaging12100496
-
 39. Evochora Project. (2026). *Evochora: Simulation Platform for Digital Evolution Research*. Source code, scientific overview, reproducible experiments and data. https://evochora.org/ ; https://github.com/evochora/evochora
 
 40. DISHTINY Project. (2026). *DISHTINY: A Platform for Studying Open-Ended Evolutionary Transitions in Individuality*. Source code and documentation. https://github.com/mmore500/dishtiny
 
-41. Kumar, A. (2025). *Automating the Search for Artificial Life with Foundation Models*. Master's thesis, Massachusetts Institute of Technology. https://hdl.handle.net/1721.1/163679
+41. Sudhakaran, S., Jyothir, S. V., Schölkopf, B., & Risi, S. (2025). Automating the Search for Artificial Life With Foundation Models. *Artificial Life*, 31(3), 351–373. https://doi.org/10.1162/artl_a_00509
+
+42. Kumar, A. (2025). *Automating the Search for Artificial Life with Foundation Models*. Master's thesis, Massachusetts Institute of Technology. https://hdl.handle.net/1721.1/163679
+
+43. Rajesh, K. (2026). Evolutionary Neuro-Fluid Morphogenesis: A Differentiable Agent-Based Framework for Open-Ended Behavioral Adaptation in Mass-Conserving Cellular Automata. arXiv:2612.09488. https://arxiv.org/abs/2612.09488
 
 ---
 
