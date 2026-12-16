@@ -13,6 +13,8 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 #stage{flex:1;min-height:240px;position:relative;touch-action:none}canvas{width:100%;height:100%;display:block}
 #info{padding:10px 12px;border-top:1px solid var(--line);background:var(--panel);max-height:38%;overflow:auto;font-size:13px}
 #info b{color:var(--acc)}.diff{color:#ffe08a}
+canvas:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #fps{position:absolute;right:8px;top:6px;color:var(--mut);font-size:12px}
 </style></head><body>
 <header>
@@ -25,8 +27,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
   <button id="check">Перевірити всі 44</button>
 </header>
 <main>
-  <div id="stage"><canvas id="cv" aria-label="Простір 64×64: клікніть клітину, щоб вибрати акорд"></canvas><div id="fps"></div></div>
-  <div id="info" role="status" aria-live="polite"></div>
+  <div id="stage"><canvas id="cv" tabindex="0" role="application" aria-label="Простір акордів 64×64. Стрілки — перейти до сусідньої клітини; Shift+стрілки — обертати; плюс і мінус — масштаб; 0 — скинути вигляд." aria-describedby="live"></canvas><div id="fps"></div></div>
+  <div id="live" role="status" aria-live="polite" class="sr"></div>
+  <div id="info"></div>
 </main>
 <script type="module">
 import * as C from "../src/core.mjs";
@@ -37,7 +40,8 @@ let current = 145;
 const fit = () => { const b = stage.getBoundingClientRect(); r.resize(b.width, b.height, devicePixelRatio); };
 new ResizeObserver(fit).observe(stage); fit();
 
-function refresh() {
+const live = document.getElementById("live");
+function refresh(announce = false) {
   const nn = C.nearestNeighbors(current), fmt = (xs) => xs.map((x) => x.label + (x.geo != null ? "" : "")).join(", ");
   const label = (xs) => xs.map((x) => `${x.label}`).join(", ");
   info.innerHTML = `<div><b>${C.chordName(current)}</b> · маска ${current} · ${C.maskToPcs(current).map(C.noteName).join(" ")}</div>
@@ -45,6 +49,7 @@ function refresh() {
   <div>Сусіди (зіставлення): ${label(nn.byMatch)}</div>
   <div class="diff">${nn.differs ? "Списки різняться — лише геометрія: " + (label(nn.onlyGeo) || "—") + "; лише зіставлення: " + (label(nn.onlyMatch) || "—") : "Списки збігаються"}</div>`;
   r.setSelection({ current });
+  if (announce) live.textContent = C.describeCell(current);
 }
 refresh();
 
@@ -85,11 +90,25 @@ cv.addEventListener("pointermove", (e) => {
   ptr.set(e.pointerId, [e.clientX, e.clientY]);
 });
 cv.addEventListener("pointerup", (e) => {
-  if (!moved && ptr.size === 1) { const b = cv.getBoundingClientRect(), m = r.pick(e.clientX - b.left, e.clientY - b.top); if (m !== null) { current = m; refresh(); } }
+  if (!moved && ptr.size === 1) { const b = cv.getBoundingClientRect(), m = r.pick(e.clientX - b.left, e.clientY - b.top); if (m !== null) { current = m; refresh(true); } }
   ptr.delete(e.pointerId);
 });
 cv.addEventListener("pointercancel", (e) => ptr.delete(e.pointerId));
 cv.addEventListener("wheel", (e) => { e.preventDefault(); r.setCamera({ scale: Math.max(0.4, Math.min(4, r.cam.scale * (e.deltaY < 0 ? 1.1 : 0.9))) }); }, { passive: false });
 setInterval(() => { document.getElementById("fps").textContent = `кадр ${r.stats.frameMs.toFixed(1)} мс · клітин ${r.stats.visible}`; }, 500);
+// Клавіатура
+cv.addEventListener("keydown", (e) => {
+  const dirs = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+  if (dirs[e.key]) {
+    e.preventDefault();
+    if (e.shiftKey) {
+      const k = 0.08;
+      if (r.kind === "flat") r.setCamera({ tx: r.cam.tx + (e.key === "ArrowLeft" ? -20 : e.key === "ArrowRight" ? 20 : 0), ty: r.cam.ty + (e.key === "ArrowUp" ? -20 : e.key === "ArrowDown" ? 20 : 0) });
+      else r.setCamera({ rotY: r.cam.rotY + (e.key === "ArrowLeft" ? -k : e.key === "ArrowRight" ? k : 0), rotX: Math.max(-1.5, Math.min(1.5, r.cam.rotX + (e.key === "ArrowUp" ? -k : e.key === "ArrowDown" ? k : 0))) });
+    } else { current = C.moveCell(current, dirs[e.key]); refresh(true); }
+  } else if (e.key === "+" || e.key === "=") { e.preventDefault(); r.setCamera({ scale: Math.min(4, r.cam.scale * 1.15) }); }
+  else if (e.key === "-") { e.preventDefault(); r.setCamera({ scale: Math.max(0.4, r.cam.scale / 1.15) }); }
+  else if (e.key === "0") { e.preventDefault(); r.setCamera({ ...DEFAULT_CAMERA }); }
+});
 window.__demo = { r, get current() { return current; } };
 </script></body></html>

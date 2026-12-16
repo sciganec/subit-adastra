@@ -85,3 +85,23 @@ test("nearestNeighbors: топ-5, без самого себе серед дуб
   assert.equal(new Set(n.byGeo.map((x) => x.id)).size, 5);
   assert.equal(n.byGeo[0].id, 0);
 });
+
+test("moveCell: обгортка по тору, зворотні напрями, ін'єктивність", () => {
+  const m = C.joinMask(63, 0);
+  assert.deepEqual(C.splitMask(C.moveCell(m, "right")), { a: 0, b: 0 });
+  assert.deepEqual(C.splitMask(C.moveCell(m, "up")), { a: 63, b: 63 });
+  for (let x = 0; x < 4096; x += 97) {
+    assert.equal(C.moveCell(C.moveCell(x, "left"), "right"), x);
+    assert.equal(C.moveCell(C.moveCell(x, "down"), "up"), x);
+    assert.notEqual(C.moveCell(x, "right"), x);
+  }
+  // 64 кроків повертають у ту саму клітину
+  let y = 145; for (let i = 0; i < 64; i++) y = C.moveCell(y, "right"); assert.equal(y, 145);
+  assert.throws(() => C.moveCell(145, "diag"), /напрям/);
+});
+
+test("describeCell: містить назву акорду, координати, маску та ноти", () => {
+  const t = C.describeCell(145);
+  assert.match(t, /C-dur/); assert.match(t, /маска 145/); assert.match(t, /C E G/); assert.match(t, /3 ноти/);
+  assert.doesNotMatch(C.describeCell(146), /C♯ E G.*C♯ E G/); assert.match(C.describeCell(0), /без нот/); assert.match(C.describeCell(1), /1 нота/);
+});

@@ -210,3 +210,21 @@ export function checkTropes(tropes = TROPES) {
     groups: groups.map((g) => ({ signature: g[0].signature, tropes: g.map((t) => `Троп ${t.index}`) })),
   };
 }
+
+// ---- Навігація по клітинах 64×64 (клавіатура/доступність) ----
+export const DIRECTIONS = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+/** Зсув на одну клітину по тору 64×64 (обгортка по обох осях). Повертає нову маску. */
+export function moveCell(mask, dir) {
+  const d = DIRECTIONS[dir];
+  if (!d) throw new Error(`Невідомий напрям: ${dir}`);
+  const { a, b } = splitMask(mask);
+  return joinMask((a + d[0] + 64) % 64, (b + d[1] + 64) % 64);
+}
+/** Текстовий опис клітини для скрінрідерів. */
+export function describeCell(mask) {
+  const { a, b } = splitMask(mask), n = popcount(mask);
+  const notes = n === 0 ? "без нот" : maskToPcs(mask).map(noteName).join(" ");
+  const word = n === 1 ? "нота" : n >= 2 && n <= 4 ? "ноти" : "нот";
+  const name = triadIdFromMask(mask) !== null ? `${chordName(mask)}, ` : "";
+  return `Клітина a=${a}, b=${b}: ${name}маска ${mask}, ${n} ${word}: ${notes}`;
+}

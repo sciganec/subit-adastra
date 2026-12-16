@@ -119,3 +119,58 @@ test("load на порожній колекції повертає null", async 
   const p = createPersistence({ call: server().call });
   assert.equal(await p.load((x) => x), null);
 });
+
+// ---- Спільний запис ----
+test("конфлікт: чужий новіший запис не перезаписується, статус conflict", async () => {
+  const c = clock(), s = server(), logA = [];
+  let t = 0; const nowA = () => new Date(Date.UTC(2026, 0, 1, 0, 0, ++t)).toISOString();
+  const A = createPersistence({ call: s.call, ...c, now: nowA, writer: "A", onStatus: (x) => logA.push(x.status) });
+  const B = createPersistence({ call: s.call, ...c, now: nowA, writer: "B" });
+  A.schedule(st({ currentMask: 1 })); await c.advance(1000);           // A створив запис
+  await B.load((x) => x);                                              // B бачить A
+  B.schedule(st({ currentMask: 2 })); await c.advance(1000);           // B записав новіше
+  A.schedule(st({ currentMask: 3 })); await c.advance(1000);           // A не знає про зміну B
+  assert.equal(logA.at(-1), "conflict");
+  assert.equal([...s.db.values()][0].currentMask, 2, "версію B не перезаписано");
+  assert.equal(A.dirty, true);
+});
+
+test("resolve(overwrite) записує свою версію; resolve(reload) бере чужу", async () => {
+  for (const choice of ["overwrite", "reload"]) {
+    const c = clock(), s = server(); let t = 0;
+    const now = () => new Date(Date.UTC(2026, 0, 1, 0, 0, ++t)).toISOString();
+    const A = createPersistence({ call: s.call, ...c, now, writer: "A" });
+    const B = createPersistence({ call: s.call, ...c, now, writer: "B" });
+    A.schedule(st({ currentMask: 1 })); await c.advance(1000);
+    await B.load((x) => x); B.schedule(st({ currentMask: 2 })); await c.advance(1000);
+    A.schedule(st({ currentMask: 3 })); await c.advance(1000);
+    const r = await A.resolve(choice, (x) => x);
+    await c.advance(1000);
+    if (choice === "overwrite") assert.equal([...s.db.values()][0].currentMask, 3);
+    else { assert.equal(r.state.currentMask, 2); assert.equal([...s.db.values()][0].currentMask, 2); assert.equal(A.dirty, false); }
+  }
+});
+
+test("власні записи конфлікту не дають (той самий автор)", async () => {
+  const c = clock(), s = server(), log = []; let t = 0;
+  const now = () => new Date(Date.UTC(2026, 0, 1, 0, 0, ++t)).toISOString();
+  const A = createPersistence({ call: s.call, ...c, now, writer: "A", onStatus: (x) => log.push(x.status) });
+  for (const m of [1, 2, 3]) { A.schedule(st({ currentMask: m })); await c.advance(1000); }
+  assert.equal(log.at(-1), "saved"); assert.equal([...s.db.values()][0].currentMask, 3);
+});
+
+test("readOnly: жодних записів, навіть flush", async () => {
+  const c = clock(), s = server();
+  const p = createPersistence({ call: s.call, ...c, readOnly: true });
+  p.schedule(st()); await c.advance(2000); await p.flush(st());
+  assert.equal(s.calls.filter((a) => a !== "records.list").length, 0);
+  assert.equal(p.readOnly, true);
+});
+
+test("detectConflicts:false відключає перевірку (одна операція на запис)", async () => {
+  const c = clock(), s = server();
+  const p = createPersistence({ call: s.call, ...c, detectConflicts: false });
+  p.schedule(st({ currentMask: 1 })); await c.advance(1000);
+  p.schedule(st({ currentMask: 2 })); await c.advance(1000);
+  assert.equal(s.calls.filter((a) => a === "records.list").length, 0);
+});
