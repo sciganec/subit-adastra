@@ -12,6 +12,7 @@
 
 ```
 npm run build:app              # збирає ../subit-tmg/subit-tmg-viz-v0.5.html (esbuild через npx)
+node app/build.mjs OUT.html --artifact   # варіант для вікна артефакту Claude (без завантажень, без API actions)
 npm test                       # 51 тест
 python3 -m http.server 8000    # потім http://localhost:8000/demo/
 PLAYWRIGHT_PATH=... npm run bench   # потрібен playwright; бенчмарк і піксельна перевірка

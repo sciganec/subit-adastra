@@ -5,6 +5,8 @@ import { createPersistence } from "../src/persist.mjs";
 import { TUNINGS, TUNING_IDS, frequency, centsFromEqual } from "../src/tuning.mjs";
 import { trajectoryToMidi } from "../src/midi.mjs";
 
+// Збірка для вікна артефакту (--artifact): без завантажень файлів і без API actions.
+const ARTIFACT = __ARTIFACT__; // літерал true/false із build.mjs (--define)
 const $ = (id) => document.getElementById(id);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const MAX_TRAJ = 64;
@@ -106,7 +108,7 @@ function localCall(action, args) {
   return Promise.reject(new Error(`Невідома дія: ${action}`));
 }
 async function pickTransport() {
-  if (location.protocol === "file:") return { kind: "local", call: localCall }; // спільного API на диску немає
+  if (ARTIFACT || location.protocol === "file:") return { kind: "local", call: localCall }; // спільного API на диску немає
   try { await remoteCall("records.list", { collection: "tmg_main" }); return { kind: "shared", call: remoteCall }; }
   catch { return { kind: "local", call: localCall }; }
 }
@@ -326,11 +328,26 @@ function download(name, type, data) {
   const url = URL.createObjectURL(new Blob([data], { type })), a = document.createElement("a");
   a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-$("expJson").addEventListener("click", () => download("subit-tmg-trajectory.json", "application/json", JSON.stringify({ format: "subit-tmg-trajectory", version: 1, masks: S.traj, labels: S.traj.map(C.chordName) }, null, 2)));
-$("expMidi").addEventListener("click", () => {
-  try { download("subit-tmg-trajectory.mid", "audio/midi", trajectoryToMidi(S.traj, { bpm: S.sound.bpm })); announce("MIDI-файл збережено."); }
-  catch (e) { announce(`Не вдалося створити MIDI: ${e.message}`); }
-});
+function showJson() {
+  const box = $("impBox"), ta = $("impTxt"), msg = $("impMsg");
+  ta.value = JSON.stringify({ format: "subit-tmg-trajectory", version: 1, masks: S.traj, labels: S.traj.map(C.chordName) }, null, 2);
+  box.hidden = false; ta.focus(); ta.select();
+  const ok = () => { msg.textContent = "JSON скопійовано. Його можна вставити назад через «Вставити»."; };
+  const manual = () => { msg.textContent = "Виділено — скопіюйте вручну (Ctrl/Cmd+C)."; };
+  try { navigator.clipboard.writeText(ta.value).then(ok, manual); } catch { manual(); }
+}
+$("expJson").textContent = ARTIFACT ? "Копіювати JSON" : "Експорт JSON";
+if (__ARTIFACT__) {
+  $("expJson").addEventListener("click", showJson);
+  $("expMidi").disabled = true; $("expMidi").textContent = "MIDI: у файловій версії";
+  $("expMidi").title = "У вікні артефакту завантаження файлів заблоковані. Відкрийте subit-tmg-viz-v0.5.html.";
+} else {
+  $("expJson").addEventListener("click", () => download("subit-tmg-trajectory.json", "application/json", JSON.stringify({ format: "subit-tmg-trajectory", version: 1, masks: S.traj, labels: S.traj.map(C.chordName) }, null, 2)));
+  $("expMidi").addEventListener("click", () => {
+    try { download("subit-tmg-trajectory.mid", "audio/midi", trajectoryToMidi(S.traj, { bpm: S.sound.bpm })); announce("MIDI-файл збережено."); }
+    catch (e) { announce(`Не вдалося створити MIDI: ${e.message}`); }
+  });
+}
 $("impBtn").addEventListener("click", () => { const b = $("impBox"); b.hidden = !b.hidden; if (!b.hidden) $("impTxt").focus(); });
 $("impOk").addEventListener("click", () => {
   const msg = $("impMsg");
