@@ -7,12 +7,15 @@
 - `src/persist.mjs` — збереження: debounce, камера не тригерить запис, повтори, слот `previous`, виявлення конфліктів між авторами, `readOnly`.
 - `src/tuning.mjs` — строї Equal / Just / Pythagorean.
 - `src/midi.mjs` — експорт траєкторії в `.mid`.
+- `app/` — застосунок **SUBIT-TMG 0.5**: `main.mjs` (логіка), `template.html` (розмітка), `build.mjs` (збірка в один файл).
 - `demo/index.html` — демо, що склеює три модулі (потрібен HTTP-сервер для ES-модулів).
 
 ```
+npm run build:app              # збирає ../subit-tmg/subit-tmg-viz-v0.5.html (esbuild через npx)
 npm test                       # 51 тест
 python3 -m http.server 8000    # потім http://localhost:8000/demo/
 PLAYWRIGHT_PATH=... npm run bench   # потрібен playwright; бенчмарк і піксельна перевірка
 ```
 
-Статус: це окремий пакет, він НЕ замінює `subit-tmg-viz.html`; інтеграція з UI — Фаза D роадмапу.
+Готовий застосунок: `../subit-tmg/subit-tmg-viz-v0.5.html` — один файл (≈55 КБ проти 287 КБ у v0.4), без React, відкривається і з диска, і з будь-якого хостингу.
+Старий `subit-tmg-viz.html` (v0.4) не змінено.

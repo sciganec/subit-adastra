@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SUBIT-TMG — Theory of Musical Geometry</title>
+<meta name="description" content="SUBIT-TMG 0.5 — простір акордів на торі 64×64: PLR, подвійна метрика, 44 тропи Гауера, строї, експорт MIDI.">
+<meta property="og:title" content="SUBIT-TMG — Theory of Musical Geometry">
+<meta property="og:description" content="Простір акордів на торі 64×64: тропи Гауера, PLR, подвійна метрика.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e11'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%237fb3a8' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0b0e11;--panel:#12181d;--panel2:#18222a;--line:#26323a;--fg:#e6eef0;--mut:#8fa3ab;--acc:#7fb3a8;--warn:#ffe08a;--bad:#ff8a80;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;padding-top:var(--safe-t)}
+button,select,input,textarea{font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:34px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+button[aria-pressed=true],button.on{border-color:var(--acc);color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+header{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:14px;margin:0;font-weight:650;letter-spacing:.02em}
+header .ver{color:var(--mut);font-size:12px}
+#status{margin-left:auto;font-size:12px;color:var(--mut)}
+#status.err{color:var(--bad)}
+#banner{background:#3a2d12;border-bottom:1px solid #6b5420;color:var(--warn);padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#banner[hidden]{display:none}
+.bar{display:flex;gap:6px;padding:6px 12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;gap:4px}
+#stage{position:relative;flex:0 0 46dvh;min-height:240px;touch-action:none;background:#080b0d}
+#stage canvas{width:100%;height:100%;display:block;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#fps{position:absolute;right:8px;top:6px;color:var(--mut);font-size:11px;pointer-events:none}
+#hint{position:absolute;left:8px;bottom:6px;color:var(--mut);font-size:11px;pointer-events:none}
+#panel{flex:1;min-height:0;overflow:auto;padding:4px 12px calc(12px + var(--safe-b));-webkit-overflow-scrolling:touch}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:8px 0;list-style-position:inside}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row label{color:var(--mut);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.card h3{font-size:12px;color:var(--mut);font-weight:600;margin:0 0 4px;text-transform:none}
+.big{font-size:20px;font-weight:650}
+.mut{color:var(--mut)}.acc{color:var(--acc)}.warn{color:var(--warn)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chip{padding:2px 8px;min-height:26px;font-size:12px;border-radius:999px}
+.chip.cur{border-color:#fff;color:#fff}
+.chip.diff{border-color:var(--warn);color:var(--warn)}
+.num{font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:64px;font-family:ui-monospace,monospace;font-size:12px}
+input[type=range]{padding:0;min-height:24px;flex:1;min-width:90px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ul.plain{margin:4px 0;padding-left:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SUBIT-TMG</h1><span class="ver">v0.5 · Theory of Musical Geometry</span>
+  <span id="status" role="status" aria-live="polite">Завантаження…</span>
+</header>
+<div id="banner" hidden role="alert">
+  <span id="bannerText"></span>
+  <button id="ovr">Перезаписати моєю версією</button><button id="rld">Взяти чужу версію</button>
+</div>
+<div class="bar" role="toolbar" aria-label="Вигляд">
+  <span class="seg" role="group" aria-label="Вигляд простору">
+    <button data-kind="torus" aria-pressed="true">Тор</button><button data-kind="cylinder" aria-pressed="false">Циліндр</button><button data-kind="flat" aria-pressed="false">Сітка</button>
+  </span>
+  <select id="color" aria-label="Режим кольору"><option value="harmony">Колір: Harmony</option><option value="k">Колір: K</option><option value="ab">Колір: A·B</option></select>
+  <button id="tGrid" aria-pressed="true">Сітка</button>
+  <button id="tLine" aria-pressed="true">Лінія</button>
+  <button id="tHC" aria-pressed="false">Контраст</button>
+  <button id="reset" title="Скинути вигляд (0)">Скинути вигляд</button>
+</div>
+<div id="stage">
+  <canvas id="cv" tabindex="0" role="application" aria-describedby="live"
+    aria-label="Простір акордів 64×64. Стрілки — перейти до сусідньої клітини; Shift+стрілки — обертати; плюс і мінус — масштаб; нуль — скинути вигляд; пробіл — відтворити траєкторію."></canvas>
+  <div id="fps"></div><div id="hint">1 палець — обертання · 2 пальці — масштаб · дотик — вибір</div>
+</div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<div id="panel">
+  <details open><summary>Стан і метрика</summary>
+    <div class="card"><div class="big" id="chordName"></div><div class="mut num" id="chordMeta"></div></div>
+    <div class="row"><label>Найближчі сусіди:</label>
+      <span class="seg" role="group" aria-label="Метрика сусідів">
+        <button data-metric="geometry" aria-pressed="true">Геометрія</button><button data-metric="matching" aria-pressed="false">Зіставлення</button><button data-metric="both" aria-pressed="false">Обидві</button>
+      </span></div>
+    <div class="grid2" id="neighbors"></div>
+    <div class="card" style="margin-top:8px"><h3>Подвійна метрика поточного переходу <span class="mut" id="transFrom"></span></h3>
+      <div class="grid2"><div><span class="mut">Геометрична відстань</span><div class="big num" id="mGeo">—</div></div>
+      <div><span class="mut">Вартість зіставлення голосів</span><div class="big num" id="mCost">—</div><div class="mut num" id="mEnt"></div></div></div>
+      <div class="mut" id="mPlr" style="margin-top:4px"></div>
+      <div class="mut" style="margin-top:4px;font-size:12px">Це два різні виміри: числа не зводяться до однієї (DO NOT COLLAPSE).</div></div>
+  </details>
+  <details open><summary>Траєкторія</summary>
+    <div class="row"><select id="preset" aria-label="Пресет"></select>
+      <button id="play">▶ Відтворити</button><button id="undo">Відмінити крок</button><button id="clear">Очистити</button></div>
+    <div class="chips" id="trajChips" aria-label="Кроки траєкторії"></div>
+    <div class="row"><button id="expJson">Експорт JSON</button><button id="expMidi">Експорт MIDI</button><button id="impBtn">Імпорт JSON…</button></div>
+    <div id="impBox" hidden><textarea id="impTxt" aria-label="JSON траєкторії" placeholder='[145, 2180, 580] або {"masks":[…]}'></textarea>
+      <div class="row"><button id="impOk">Вставити</button><span id="impMsg" class="mut"></span></div></div>
+  </details>
+  <details><summary>Звук і стрій</summary>
+    <div class="row"><button id="sndOn" aria-pressed="true">Звук: увімк.</button>
+      <label for="timbre">Тембр</label><select id="timbre"><option value="sine">Синус</option><option value="triangle">Трикутник</option><option value="sawtooth">Пилка</option><option value="square">Квадрат</option><option value="piano">Фортепіано</option></select></div>
+    <div class="row"><label for="tuning">Стрій</label><select id="tuning"></select>
+      <label for="tonic">Тоніка</label><select id="tonic"></select></div>
+    <div class="row"><label for="bpm">Темп</label><input id="bpm" type="range" min="60" max="180" step="1"><span id="bpmV" class="num"></span></div>
+    <div class="row"><label for="vol">Гучність</label><input id="vol" type="range" min="0" max="1" step="0.05"><span id="volV" class="num"></span></div>
+    <div class="mut" id="tuneNote" style="font-size:12px"></div>
+  </details>
+  <details><summary>44 тропи Гауера</summary>
+    <div class="row"><select id="trope" aria-label="Троп"></select><button id="check">Перевірити всі 44</button></div>
+    <div class="card" id="tropeInfo"><span class="mut">Оберіть троп, щоб побачити орбіту на торі.</span></div>
+  </details>
+  <details><summary>Самоперевірка</summary>
+    <div class="row"><button id="audit">Запустити перевірки</button></div><div id="auditOut"></div>
+  </details>
+  <details><summary>Про застосунок</summary>
+    <p>SUBIT-TMG досліджує музичну організацію як систему відношень між станами. Простір 24 тризвуків вкладено в реляційний простір 64×64 через маску 12 висотних класів (дві 6-бітні половини).</p>
+    <p class="warn">Гасло: DO NOT COLLAPSE — CONTEXTUALIZE. Колір і звук — засоби розрізнення, а не доказ гармонії; геометрична близькість не дорівнює акустичній чи психологічній.</p>
+    <ul class="plain"><li>Дотик/клік — вибір клітини; перетягування — обертання; щипок/колесо — масштаб.</li><li>Клавіатура: стрілки — сусідня клітина, Shift+стрілки — обертання, + / − / 0 — масштаб і скидання, пробіл — відтворення.</li><li>Збереження: спільне, якщо застосунок розгорнуто з API <code>actions</code>; інакше — локально в браузері. <code>?readonly=1</code> — режим перегляду.</li></ul>
+    <p class="mut" id="storeInfo"></p>
+  </details>
+</div>
+<script>/*__APP__*/</script>
+</body>
+</html>

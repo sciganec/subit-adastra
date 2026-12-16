@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "bench": "node bench/run.mjs"
+    "bench": "node bench/run.mjs",
+    "build:app": "node app/build.mjs"
   }
 }

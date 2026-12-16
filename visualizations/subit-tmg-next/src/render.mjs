@@ -115,6 +115,9 @@ export class TmgRenderer {
     this.colorMode = opts.colorMode || "harmony";
     this.highContrast = !!opts.highContrast;
     this.sel = { current: null, trajMask: null, orbit: null, orbitEnds: null };
+    this.showGrid = opts.showGrid !== false;
+    this.showTrajLine = opts.showTrajLine !== false;
+    this.traj = [];
     this.stats = { frameMs: 0, visible: 0, frames: 0 };
     this._raf = 0;
     this._colors = null;
@@ -127,6 +130,8 @@ export class TmgRenderer {
   setCamera(c) { Object.assign(this.cam, c); this.requestDraw(); }
   setColorMode(m) { if (m !== this.colorMode) { this.colorMode = m; this._colors = null; } this.requestDraw(); }
   setHighContrast(v) { this.highContrast = !!v; this.requestDraw(); }
+  setTrajectory(masks) { this.traj = Array.isArray(masks) ? masks : []; this.requestDraw(); }
+  setOptions(o) { if (o.showGrid !== undefined) this.showGrid = !!o.showGrid; if (o.showTrajLine !== undefined) this.showTrajLine = !!o.showTrajLine; this.requestDraw(); }
   setSelection(s) { Object.assign(this.sel, s); this.requestDraw(); }
   resize(w, h, dpr = 1) {
     this.w = Math.max(1, w); this.h = Math.max(1, h); this.dpr = Math.min(2, dpr || 1);
@@ -205,7 +210,7 @@ export class TmgRenderer {
       ctx.beginPath(); this._cellPath(ctx, i);
       const f = this._fillOf(i);
       if (f !== last) { ctx.fillStyle = f; last = f; }
-      ctx.fill(); ctx.stroke();
+      ctx.fill(); if (this.showGrid) ctx.stroke();
     }
     this._drawOverlay();
     if (this.kind === "flat") this._drawFlatDomain();
@@ -216,6 +221,18 @@ export class TmgRenderer {
     const ctx = this.ctx, { current, trajMask, orbit, orbitEnds } = this.sel;
     const visSet = new Set(this._vis.subarray(0, this._nVis));
     const B = this._rot.B;
+    if (this.showTrajLine && this.traj.length > 1) {
+      ctx.beginPath(); let pen = false;
+      for (const mask of this.traj) {
+        const i = cellIndexOfMask(mask);
+        if (!visSet.has(i)) { pen = false; continue; }
+        if (pen) ctx.lineTo(this._sx[i], this._sy[i]); else ctx.moveTo(this._sx[i], this._sy[i]);
+        pen = true;
+      }
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(0,0,0,0.55)"; ctx.lineWidth = 4.5; ctx.stroke();
+      ctx.strokeStyle = this.highContrast ? "#ffffff" : "#ffe08a"; ctx.lineWidth = 2; ctx.stroke();
+    }
     const outline = (mask, color, width) => {
       if (mask === null || mask === undefined) return;
       const i = cellIndexOfMask(mask);
