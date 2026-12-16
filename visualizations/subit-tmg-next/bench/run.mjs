@@ -1,0 +1,13 @@
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || "playwright");
+import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const root = path.resolve(new URL("..", import.meta.url).pathname);
+const mime = { ".html": "text/html", ".mjs": "text/javascript", ".js": "text/javascript" };
+const srv = http.createServer((q, s) => { const f = path.join(root, decodeURIComponent(q.url.split("?")[0])); if (!f.startsWith(root) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { "content-type": mime[path.extname(f)] || "text/plain" }); fs.createReadStream(f).pipe(s); }).listen(0);
+const port = srv.address().port;
+const b = await chromium.launch(); const p = await b.newPage();
+p.on("pageerror", (e) => console.error("PAGEERROR", e.message)); p.on("console", (m) => m.type() === "error" && console.error("CONSOLE", m.text()));
+await p.goto(`http://localhost:${port}/bench/index.html`);
+await p.waitForFunction(() => window.__result, null, { timeout: 120000 });
+console.log(JSON.stringify(await p.evaluate(() => window.__result), null, 1));
+await b.close(); srv.close();

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUBIT-TMG — демо модулів</title>
+<style>
+:root{--bg:#0b0e11;--panel:#141a1f;--line:#26323a;--fg:#e6eef0;--mut:#8fa3ab;--acc:#7fb3a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+header{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header h1{font-size:14px;margin:0 8px 0 0;font-weight:600}
+button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#stage{flex:1;min-height:240px;position:relative;touch-action:none}canvas{width:100%;height:100%;display:block}
+#info{padding:10px 12px;border-top:1px solid var(--line);background:var(--panel);max-height:38%;overflow:auto;font-size:13px}
+#info b{color:var(--acc)}.diff{color:#ffe08a}
+#fps{position:absolute;right:8px;top:6px;color:var(--mut);font-size:12px}
+</style></head><body>
+<header>
+  <h1>SUBIT-TMG</h1>
+  <span role="group" aria-label="Вигляд">
+    <button data-kind="torus" aria-pressed="true">Тор</button><button data-kind="cylinder" aria-pressed="false">Циліндр</button><button data-kind="flat" aria-pressed="false">Сітка</button>
+  </span>
+  <select id="color" aria-label="Колір"><option value="harmony">Harmony</option><option value="k">K</option><option value="ab">A·B</option></select>
+  <select id="trope" aria-label="Троп Гауера"><option value="">Троп: —</option></select>
+  <button id="check">Перевірити всі 44</button>
+</header>
+<main>
+  <div id="stage"><canvas id="cv" aria-label="Простір 64×64: клікніть клітину, щоб вибрати акорд"></canvas><div id="fps"></div></div>
+  <div id="info" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import * as C from "../src/core.mjs";
+import { TmgRenderer, DEFAULT_CAMERA } from "../src/render.mjs";
+const cv = document.getElementById("cv"), stage = document.getElementById("stage"), info = document.getElementById("info");
+const r = new TmgRenderer(cv, { kind: "torus" });
+let current = 145;
+const fit = () => { const b = stage.getBoundingClientRect(); r.resize(b.width, b.height, devicePixelRatio); };
+new ResizeObserver(fit).observe(stage); fit();
+
+function refresh() {
+  const nn = C.nearestNeighbors(current), fmt = (xs) => xs.map((x) => x.label + (x.geo != null ? "" : "")).join(", ");
+  const label = (xs) => xs.map((x) => `${x.label}`).join(", ");
+  info.innerHTML = `<div><b>${C.chordName(current)}</b> · маска ${current} · ${C.maskToPcs(current).map(C.noteName).join(" ")}</div>
+  <div>Сусіди (геометрія): ${label(nn.byGeo)}</div>
+  <div>Сусіди (зіставлення): ${label(nn.byMatch)}</div>
+  <div class="diff">${nn.differs ? "Списки різняться — лише геометрія: " + (label(nn.onlyGeo) || "—") + "; лише зіставлення: " + (label(nn.onlyMatch) || "—") : "Списки збігаються"}</div>`;
+  r.setSelection({ current });
+}
+refresh();
+
+// Вигляди, колір
+document.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-kind]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  r.setKind(b.dataset.kind);
+}));
+document.getElementById("color").addEventListener("change", (e) => r.setColorMode(e.target.value));
+
+// Тропи
+const sel = document.getElementById("trope");
+for (const t of C.TROPES) sel.add(new Option(`Троп ${t.index} · ${t.typeLabel}`, t.id));
+sel.addEventListener("change", () => {
+  const t = C.TROPES.find((x) => x.id === sel.value);
+  r.setSelection({ orbit: t ? new Set(t.orbitMasks) : null, orbitEnds: t ? new Set([t.maskH, t.maskK]) : null });
+  if (t) info.innerHTML = `<b>Троп ${t.index}</b> · ${t.typeLabel} · фаза ${t.phase ?? "не визначено в наборі"}<br>H = ${t.H.map(C.noteName).join(" ")}<br>K = ${t.K.map(C.noteName).join(" ")}<br>Φ(H) = (${t.phiH.a}, ${t.phiH.b}), сигнатура ${t.signature}`;
+});
+document.getElementById("check").addEventListener("click", () => {
+  const c = C.checkTropes();
+  info.innerHTML = `<b>Перевірка 44 тропів:</b> збережено ${c.preserved}, згорнуто ${c.collapsed}${c.groups.length ? "<br>" + c.groups.map((g) => g.tropes.join(" = ")).join("<br>") : " — згортань немає"}`;
+});
+
+// Жести: один вказівник — обертання, колесо/щіпок — масштаб, короткий клік — вибір
+const ptr = new Map(); let moved = false, startPinch = 0, startScale = 1;
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = false; if (ptr.size === 2) { const [p, q] = [...ptr.values()]; startPinch = Math.hypot(p[0]-q[0], p[1]-q[1]); startScale = r.cam.scale; } });
+cv.addEventListener("pointermove", (e) => {
+  const p = ptr.get(e.pointerId); if (!p) return;
+  if (ptr.size === 1) {
+    const dx = e.clientX - p[0], dy = e.clientY - p[1];
+    if (Math.abs(dx) + Math.abs(dy) > 0) moved = moved || Math.hypot(dx, dy) > 3;
+    if (r.kind === "flat") r.setCamera({ tx: r.cam.tx + dx, ty: r.cam.ty + dy });
+    else r.setCamera({ rotY: r.cam.rotY + dx * 0.008, rotX: Math.max(-1.5, Math.min(1.5, r.cam.rotX + dy * 0.008)) });
+  } else if (ptr.size === 2) {
+    ptr.set(e.pointerId, [e.clientX, e.clientY]); const [a, b] = [...ptr.values()]; moved = true;
+    r.setCamera({ scale: Math.max(0.4, Math.min(4, startScale * Math.hypot(a[0]-b[0], a[1]-b[1]) / startPinch)) });
+  }
+  ptr.set(e.pointerId, [e.clientX, e.clientY]);
+});
+cv.addEventListener("pointerup", (e) => {
+  if (!moved && ptr.size === 1) { const b = cv.getBoundingClientRect(), m = r.pick(e.clientX - b.left, e.clientY - b.top); if (m !== null) { current = m; refresh(); } }
+  ptr.delete(e.pointerId);
+});
+cv.addEventListener("pointercancel", (e) => ptr.delete(e.pointerId));
+cv.addEventListener("wheel", (e) => { e.preventDefault(); r.setCamera({ scale: Math.max(0.4, Math.min(4, r.cam.scale * (e.deltaY < 0 ? 1.1 : 0.9))) }); }, { passive: false });
+setInterval(() => { document.getElementById("fps").textContent = `кадр ${r.stats.frameMs.toFixed(1)} мс · клітин ${r.stats.visible}`; }, 500);
+window.__demo = { r, get current() { return current; } };
+</script></body></html>

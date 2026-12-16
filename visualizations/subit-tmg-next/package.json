@@ -1,0 +1,10 @@
+{
+  "name": "subit-tmg-next",
+  "version": "0.5.0-dev",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bench": "node bench/run.mjs"
+  }
+}

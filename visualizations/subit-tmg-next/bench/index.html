@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>bench</title>
+<canvas id="a" style="display:none"></canvas><canvas id="b" style="display:none"></canvas>
+<script type="module">
+import { TmgRenderer } from "../src/render.mjs";
+import { naiveDraw } from "./naive.mjs";
+const W = 390, H = 520, DPR = 1, CUR = 145;
+const ca = document.getElementById("a"), cb = document.getElementById("b");
+ca.width = cb.width = W * DPR; ca.height = cb.height = H * DPR;
+const cam = { scale: 1, tx: 0, ty: 0, rotX: 0.6, rotY: 0.6 };
+const r = new TmgRenderer(cb, { kind: "torus", camera: cam });
+r.resize(W, H, DPR); r.setSelection({ current: CUR });
+const time = (fn, n) => { for (let i = 0; i < 5; i++) fn(i); const t = performance.now(); for (let i = 0; i < n; i++) fn(i); return (performance.now() - t) / n; };
+const camAt = (i) => ({ ...cam, rotY: 0.6 + i * 0.03 });
+const nctx = ca.getContext("2d");
+const naiveMs = time((i) => naiveDraw(nctx, ca, W, H, camAt(i), CUR), 60);
+const optMs = time((i) => { Object.assign(r.cam, camAt(i)); r.draw(); }, 60);
+// піксельне порівняння на кількох кутах
+const diffs = [], diffsCull = [];
+for (const [rx, ry] of [[0.6, 0.6], [0.2, 1.1], [1.2, 2.5], [0.9, 4.0], [-0.5, 0.3]]) {
+  const c = { scale: 1, tx: 0, ty: 0, rotX: rx, rotY: ry };
+  naiveDraw(nctx, ca, W, H, c, CUR);
+  Object.assign(r.cam, c); r.draw();
+  const A = nctx.getImageData(0, 0, W, H).data, B = r.ctx.getImageData(0, 0, W, H).data;
+  let opaque = 0; const th = { t24: 0, t100: 0, t200: 0 }; let silhouette = 0;
+  for (let i = 0; i < A.length; i += 4) {
+    if (A[i+3] > 0) opaque++;
+    if ((A[i+3] > 0) !== (B[i+3] > 0)) silhouette++;
+    const d = Math.abs(A[i]-B[i]) + Math.abs(A[i+1]-B[i+1]) + Math.abs(A[i+2]-B[i+2]) + Math.abs(A[i+3]-B[i+3]);
+    if (d > 24) th.t24++; if (d > 100) th.t100++; if (d > 200) th.t200++;
+  }
+  naiveDraw(nctx, ca, W, H, c, CUR, true);
+  { const A2 = nctx.getImageData(0, 0, W, H).data; let bad = 0; for (let i = 0; i < A2.length; i += 4) { const d = Math.abs(A2[i]-B[i]) + Math.abs(A2[i+1]-B[i+1]) + Math.abs(A2[i+2]-B[i+2]) + Math.abs(A2[i+3]-B[i+3]); if (d > 24) bad++; } diffsCull.push({ rx, ry, pct24: +(100*bad/opaque).toFixed(3) }); }
+  diffs.push({ rx, ry, opaque, silhouetteMismatch: silhouette, pct24: +(100*th.t24/opaque).toFixed(2), pct100: +(100*th.t100/opaque).toFixed(2), pct200: +(100*th.t200/opaque).toFixed(2) });
+}
+// інші види: час
+const views = {};
+for (const k of ["cylinder", "flat"]) { r.setKind(k); views[k] = +time((i) => { Object.assign(r.cam, camAt(i)); r.draw(); }, 60).toFixed(2); }
+window.__dbg = { ca, cb, r, naiveDraw, nctx, CUR, W, H };
+window.__result = { diffsCull, naiveMs: +naiveMs.toFixed(2), optMs: +optMs.toFixed(2), speedup: +(naiveMs / optMs).toFixed(2), diffs, views };
+</script>
