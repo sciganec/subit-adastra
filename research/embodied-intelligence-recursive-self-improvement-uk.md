@@ -258,7 +258,7 @@ Knowledge = State + Context + Provenance + Dynamics + Rule + Meta-rule.
 
 5. Black, K., Brown, N., Driess, D., et al. *π0: A Vision-Language-Action Flow Model for General Robot Control.* arXiv:2410.24164, 2024. https://arxiv.org/abs/2410.24164
 
-6. Held, R., Hein, A. *Movement-Produced Stimulation in the Development of Visually Guided Behavior.* Journal of Comparative and Physiological Psychology, vol. 56, no. 5, 1963, pp. 872–876. https://doi.org/10.1037/h004054footnote
+6. Held, R., Hein, A. *Movement-Produced Stimulation in the Development of Visually Guided Behavior.* Journal of Comparative and Physiological Psychology, vol. 56, no. 5, 1963, pp. 872–876. https://doi.org/10.1037/h0040546
 
 7. Sutton, R. S., Barto, A. G. *Reinforcement Learning: An Introduction.* 2nd ed. MIT Press, 2018. http://incompleteideas.net/book/the-book-2nd.html
 
