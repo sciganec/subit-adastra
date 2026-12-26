@@ -6,7 +6,7 @@
 
 The discussion *The Future of Science in the Age of AI*, held as part of the Nobel Prize Dialogue in London in 2026, reflects fundamental changes in the relationship between artificial intelligence and scientific inquiry.
 
-The starting point was the 2024 Nobel Prizes, which were directly connected with advances in artificial intelligence. The Nobel Prize in Physics was awarded to John J. Hopfield and Geoffrey Hinton for foundational discoveries and inventions that enable machine learning with artificial neural networks. The Nobel Prize in Chemistry was awarded to David Baker, Demis Hassabis and John Jumper for computational protein design and protein-structure prediction.
+The starting point was the 2024 Nobel Prizes, which were directly connected with advances in artificial intelligence (The Royal Swedish Academy of Sciences, 2024a, 2024b). The Nobel Prize in Physics was awarded to John J. Hopfield and Geoffrey Hinton for foundational discoveries and inventions that enable machine learning with artificial neural networks. The Nobel Prize in Chemistry was awarded to David Baker, Demis Hassabis and John Jumper for computational protein design and protein-structure prediction.
 
 These events symbolise the transition of artificial intelligence from an auxiliary computational technology to an instrument capable of influencing the fundamental ways in which scientific knowledge is produced.
 
@@ -66,7 +66,7 @@ The key task for future science is to create closed research loops:
 
 Within such a system, AI should not replace experimentation. It should maintain a continuous connection between theoretical prediction and empirical verification.
 
-Reproducibility is particularly important. A scientific result must not merely be computed; it must be independently tested and reproduced by other researchers.
+Reproducibility is particularly important (National Academies of Sciences, Engineering, and Medicine, 2019). A scientific result must not merely be computed; it must be independently tested and reproduced by other researchers.
 
 ### 6. Biological complexity and the limits of simulation
 
@@ -124,7 +124,7 @@ Its strategic role lies elsewhere:
 - Developing federated data analysis.
 - Establishing international standards for responsible AI use.
 
-Academic culture also needs to change. Publication counts must not replace the evaluation of depth, originality and reproducibility.
+Academic culture also needs to change. Publication counts must not replace the evaluation of depth, originality and reproducibility (Merton, 1973; National Academies of Sciences, Engineering, and Medicine, 2019).
 
 ### 10. AGI risks and philosophical questions
 
@@ -141,7 +141,7 @@ Hassabis's idea of the "two Rubicons" proposes first developing extraordinarily 
 
 ### 11. The philosophy of science in the age of AI
 
-Nurse emphasises the importance of the philosophy of science, particularly Karl Popper's principle of falsifiability, while warning against the search for a single universal method applicable to every discipline.
+Nurse emphasises the importance of the philosophy of science, particularly Karl Popper's principle of falsifiability, while warning against the search for a single universal method applicable to every discipline (Popper, 2002; Kuhn, 2012).
 
 Hassabis, for his part, argues that the philosophy of science must be renewed to include simulations, machine learning, reverse engineering of opaque models and new forms of scientific explanation.
 
@@ -172,7 +172,7 @@ The discussion supports ten conclusions:
 
 ### Abstract
 
-The contemporary development of artificial intelligence opens a new chapter in the history of science, one whose scale may be comparable to the intellectual transformations of the European Renaissance and the Scientific Revolution of the seventeenth century. This analogy, however, should not be reduced to an optimistic expectation of accelerated discovery. What is at stake is a deeper transformation of the conditions under which knowledge is produced, the relationship between theoretical models and experimental reality, the balance between human and machine intelligence, and the institutional organisation of scientific work.
+The contemporary development of artificial intelligence opens a new chapter in the history of science, one whose scale may be comparable to the intellectual transformations of the European Renaissance and the Scientific Revolution of the seventeenth century (Wang et al., 2023; The Royal Society, 2024). This analogy, however, should not be reduced to an optimistic expectation of accelerated discovery. What is at stake is a deeper transformation of the conditions under which knowledge is produced, the relationship between theoretical models and experimental reality, the balance between human and machine intelligence, and the institutional organisation of scientific work.
 
 This essay examines the transition from the instrumental use of AI to the emergence of computational research environments capable of participating in hypothesis generation, modelling, experimentation and the evaluation of results. Drawing on AlphaFold, AlphaGo and the prospects of agentic AI, it analyses the preconditions for a new form of scientific discovery. Particular attention is paid to biological complexity, the limits of simulation, reproducibility, model interpretability and the preservation of human creative autonomy.
 
@@ -194,7 +194,7 @@ This creates an unprecedented situation. For the first time, humanity has tools 
 
 In earlier historical periods, new technologies primarily expanded the observable world or accelerated calculation. Today, they are beginning to change the architecture of research itself.
 
-That is why Demis Hassabis's vision of a new Renaissance, expressed at the 2026 Nobel Prize Dialogue, deserves serious philosophical consideration.
+That is why Demis Hassabis's vision of a new Renaissance, expressed at the 2026 Nobel Prize Dialogue, deserves serious philosophical consideration (Nobel Prize, 2026).
 
 A genuine Renaissance, however, does not arise merely from the appearance of powerful instruments. It requires a simultaneous transformation of intellectual practices, cultural institutions, social values and conceptions of humanity's place in the world.
 
@@ -212,7 +212,7 @@ Machine learning created a different situation. Instead of specifying in advance
 
 The essential difference is that the output of such a system cannot necessarily be derived directly from a set of rules formulated by its creator.
 
-This became particularly clear in the case of AlphaGo.
+This became particularly clear in the case of AlphaGo (Silver et al., 2016, 2017).
 
 The system developed strategies for the game of Go that did not merely reproduce known human techniques. It demonstrated new ways of evaluating positions and selecting moves.
 
@@ -234,11 +234,11 @@ AlphaFold is one of the most compelling examples of how machine learning can tra
 
 The problem of predicting the three-dimensional structure of proteins remained one of the most difficult challenges in molecular biology for decades. The space of possible configurations is extraordinarily large, while the functional properties of proteins depend on complex interactions among many structural factors.
 
-AlphaFold demonstrated that a suitably trained model can identify highly complex structural patterns and make predictions on a timescale radically different from that of traditional experimental procedures.
+AlphaFold demonstrated that a suitably trained model can identify highly complex structural patterns and make predictions on a timescale radically different from that of traditional experimental procedures (Jumper et al., 2021).
 
 Yet its most significant achievement was not prediction speed alone.
 
-The release of a large database of protein structures through the collaboration between DeepMind and EMBL-EBI transformed access to scientific information. Results that previously required lengthy investigations became available to millions of researchers across the world.
+The release of a large database of protein structures through the collaboration between DeepMind and EMBL-EBI transformed access to scientific information (Tunyasuvunakool et al., 2021; Varadi et al., 2022). Results that previously required lengthy investigations became available to millions of researchers across the world.
 
 This example demonstrates two interconnected revolutions.
 
@@ -695,7 +695,7 @@ That is the true meaning of a new Renaissance: not that machines will learn to t
 
 ### Source note
 
-This essay is based on the discussion *The Future of Science in the Age of AI*, Nobel Prize Dialogue, London 2026, including the positions expressed by Demis Hassabis, Paul Nurse and Alison Noble.
+This essay is based on the discussion *The Future of Science With AI*, Nobel Prize Dialogue, London, 5 June 2026, including the positions expressed by Demis Hassabis, Paul Nurse and Alison Noble (Nobel Prize, 2026).
 
 For a fully documented academic publication, primary references should be added to the transcript or video recording of the discussion, the original AlphaFold research, the AlphaFold Protein Structure Database documentation, relevant computational-biology publications and foundational works in the philosophy of science.
 
@@ -714,3 +714,54 @@ Three levels of claims should be distinguished in the study:
 This distinction is essential for a serious academic publication. It prevents demonstrated technological capabilities from being conflated with forecasts about the future.
 
 **Central conceptual thesis:** The new Renaissance will be defined not by the quantity of intelligence produced by machines, but by civilisation's ability to turn that intelligence into verified knowledge, a deeper understanding of nature and a new culture of responsibility.
+
+
+---
+
+## References
+
+### Referencing style
+
+The references below are formatted in a consistent Harvard author–date style. Parenthetical citations have been inserted at key points in the essay. The list prioritises peer-reviewed research, institutional publications and primary sources. The Nobel Prize Dialogue recording is cited as a primary source for the speakers' statements; it should not be treated as a substitute for peer-reviewed scientific evidence.
+
+### Primary sources and scientific literature
+
+1. Jumper, J. et al. (2021). Highly accurate protein structure prediction with AlphaFold. *Nature*, 596, 583–589. https://doi.org/10.1038/s41586-021-03819-2
+
+2. Tunyasuvunakool, K. et al. (2021). Highly accurate protein structure prediction for the human proteome. *Nature*, 596, 590–596. https://doi.org/10.1038/s41586-021-03828-1
+
+3. Varadi, M. et al. (2022). AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. *Nucleic Acids Research*, 50(D1), D439–D444. https://doi.org/10.1093/nar/gkab1061
+
+4. Silver, D. et al. (2016). Mastering the game of Go with deep neural networks and tree search. *Nature*, 529, 484–489. https://doi.org/10.1038/nature16961
+
+5. Silver, D. et al. (2017). Mastering the game of Go without human knowledge. *Nature*, 550, 354–359. https://doi.org/10.1038/nature24270
+
+6. Wang, H. et al. (2023). Scientific discovery in the age of artificial intelligence. *Nature*, 620, 47–60. https://doi.org/10.1038/s41586-023-06221-2
+
+### Scientific method, reproducibility and the philosophy of science
+
+7. Kuhn, T. S. (2012). *The Structure of Scientific Revolutions* (4th ed.). University of Chicago Press. (Original work published 1962.)
+
+8. Merton, R. K. (1973). *The Sociology of Science: Theoretical and Empirical Investigations*. University of Chicago Press.
+
+9. National Academies of Sciences, Engineering, and Medicine. (2019). *Reproducibility and Replicability in Science*. The National Academies Press. https://doi.org/10.17226/25303
+
+10. Popper, K. R. (2002). *The Logic of Scientific Discovery*. Routledge. (English edition originally published 1959.)
+
+11. Nurse, P. (2020). *What Is Life? Understand Biology in Five Steps*. W. W. Norton & Company.
+
+### Institutional and documentary sources
+
+12. Nobel Prize. (2026, June 5). *The Future of Science With AI | Nobel Prize Dialogue London 2026* [Video]. YouTube. https://www.youtube.com/watch?v=zVrA-_WP9Mw
+
+13. The Royal Society. (2024). *Science in the Age of AI*. The Royal Society. https://royalsociety.org/-/media/policy/projects/science-in-the-age-of-ai/science-in-the-age-of-ai_report_web.pdf
+
+14. The Royal Swedish Academy of Sciences. (2024a, October 8). *The Nobel Prize in Physics 2024* [Press release]. https://www.nobelprize.org/uploads/2024/11/press-physicsprize2024-2.pdf
+
+15. The Royal Swedish Academy of Sciences. (2024b, October 9). *The Nobel Prize in Chemistry 2024* [Press release]. https://www.nobelprize.org/uploads/2024/10/press-chemistryprize2024-3.pdf
+
+### Editorial note on the use of sources
+
+The AlphaFold and AlphaGo publications document specific technical achievements; they do not, by themselves, establish that AI systems possess general scientific understanding. The review by Wang et al. (2023) and the Royal Society report (2024) provide broader assessments of AI-enabled scientific work and its limitations. The National Academies report supplies the methodological basis for the discussion of reproducibility and replicability. Popper and Kuhn are included as complementary, historically influential perspectives on scientific testing and paradigm change, not as exhaustive accounts of contemporary philosophy of science.
+
+Claims about artificial general intelligence, machine consciousness and the timing of a possible new scientific Renaissance are treated in this essay as forecasts or philosophical questions, not as established empirical conclusions.
